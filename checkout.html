@@ -812,6 +812,16 @@ try{sessionStorage.setItem('vxPromoRemoved','1');sessionStorage.removeItem('vant
 document.getElementById('promoInput').value='';setPromoUI();updateSummary();
 try{window.vxTrack&&window.vxTrack('remove_promo',{promo_code:prev});}catch(e){}
 }
+function vxSwapToVip(data){
+var m=(data&&data.message)||'';
+if(promoCode==='BF25'&&/first orders only/i.test(m)&&promoCodes['BFVIP15']){
+promoCode='BFVIP15';
+try{sessionStorage.removeItem('vxPromoRemoved');}catch(e){}
+setPromoUI();updateSummary();
+try{window.vxTrack&&window.vxTrack('apply_promo',{promo_code:'BF25_to_BFVIP',valid:true});}catch(e){}
+alert('BF25 is for first orders only. Since you have ordered before, we switched you to BFVIP, the Black Friday code for returning customers. Check your total, then tap Place Order again.');
+return true;}
+return false;}
 function applyPromo(){
 var input=document.getElementById('promoInput');
 var code=input.value.toUpperCase().trim();
@@ -1021,7 +1031,7 @@ localStorage.removeItem('vantixCart');
 showConfirmation('zelle');
 }else{
 try{window.vxTrack&&window.vxTrack('checkout_error',{payment_type:'zelle',error_type:'order_rejected'});}catch(e){}
-alert('Error: '+(data.message||'Unknown error'));
+if(!vxSwapToVip(data))alert('Error: '+(data.message||'Unknown error'));
 submitBtn.disabled=false;
 submitBtn.textContent='Place Order';
 }
@@ -1057,7 +1067,7 @@ document.body.appendChild(form);
 form.submit();
 }else{
 try{window.vxTrack&&window.vxTrack('checkout_error',{payment_type:'card',error_type:'gateway'});}catch(e){}
-alert((data&&data.status==='error'&&data.message)?data.message:'Payment gateway error. Please try Zelle or contact support.');
+if(!vxSwapToVip(data))alert((data&&data.status==='error'&&data.message)?data.message:'Payment gateway error. Please try Zelle or contact support.');
 submitBtn.disabled=false;
 submitBtn.textContent='Place Order';
 }
