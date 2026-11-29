@@ -499,11 +499,12 @@ var promoCodes={
 'BADDIE':0.15,
 'SPOOKY25':0.25,
 'BF25':0.25,
+'CM25':0.25,
 'BFVIP15':0.15,
 'BFVIP25':0.25
 };
 // Black Friday 2026: BF25 (new customers) and BFVIP (returning customers, invite list). Customers type BFVIP; it resolves to BFVIP25 at $200+ (before discount), else BFVIP15. The server (create_order trigger) is the real check.
-if(Date.now()>=Date.UTC(2026,11,1,8,0,0)){delete promoCodes['BF25'];delete promoCodes['BFVIP15'];delete promoCodes['BFVIP25'];}
+if(Date.now()>=Date.UTC(2026,11,1,8,0,0)){delete promoCodes['BF25'];delete promoCodes['CM25'];delete promoCodes['BFVIP15'];delete promoCodes['BFVIP25'];}
 function vxIsVip(c){return c==='BFVIP'||c==='BFVIP15'||c==='BFVIP25';}
 function vxShow(c){return vxIsVip(c)?'BFVIP':c;}
 // VB10 (early-customer email offer) is valid through Oct 16, 2026, end of day Pacific
@@ -582,7 +583,7 @@ var code=getUrlParam('code')||sessionStorage.getItem('vantixPromoCode');if(!code
 // Creator link remembered for 30 days (vxCreator): applies only when no other code is present, so a browser that dropped the tab copy still gets the creator's offer.
 if(!code){code=vxCreatorCode();}
 // Remember which creator's link this visit came from, so the creator is still credited if the customer swaps to a bigger code.
-try{var lc=String(getUrlParam('code')||sessionStorage.getItem('vantixPromoCode')||code||'').toUpperCase();if(lc&&promoCodes[lc]&&['WELCOME15','WELCOMEBACK15','THANKS10','SPOOKY25','BF25','BFVIP','BFVIP15','BFVIP25'].indexOf(lc)<0)vxLinkCreator=lc;}catch(e){}
+try{var lc=String(getUrlParam('code')||sessionStorage.getItem('vantixPromoCode')||code||'').toUpperCase();if(lc&&promoCodes[lc]&&['WELCOME15','WELCOMEBACK15','THANKS10','SPOOKY25','BF25','CM25','BFVIP','BFVIP15','BFVIP25'].indexOf(lc)<0)vxLinkCreator=lc;}catch(e){}
 // Best discount wins: while the Halloween sale runs, SPOOKY25 replaces any smaller code (creator link, popup or email code). A code the customer removed stays removed this session.
 var vxRemoved=false;try{vxRemoved=sessionStorage.getItem('vxPromoRemoved')==='1';}catch(e){}
 try{if(!vxRemoved&&window.vxSale&&vxSale.active&&promoCodes['SPOOKY25']&&(!code||vxPct(String(code).toUpperCase())<vxSale.pct)){code='SPOOKY25';}}catch(e){}
@@ -693,7 +694,7 @@ var subtotal=getSubtotal();
 if(vxIsVip(promoCode)){var vt=(subtotal>=200&&promoCodes['BFVIP25'])?'BFVIP25':'BFVIP15';if(promoCode!==vt)promoCode=vt;}
 var vh=document.getElementById('vipHint');if(vh){if(promoCode==='BFVIP15'&&!wsHas()){vh.style.display='block';vh.textContent='BFVIP: 15% off applied. Add $'+Math.ceil(200-subtotal)+' more for 25% off.';}else if(promoCode==='BFVIP25'&&!wsHas()){vh.style.display='block';vh.textContent='BFVIP: 25% off applied.';}else{vh.style.display='none';}}
 var discount=0;
-var wholeOrderCodes=['FOUNDER10','SAVE10','VB10','WELCOME15','WELCOMEBACK15','THANKS10','MURPHY15','JO10','KITZEL10','SHEILA10','JESS10','JAZZY10','JUANBODYHEALTH','CHERNANDEZ10','WIZZA','HAILEY10','MISFIT','FOUNDER','BREEZY','DRAGON','JJ10','LIVE','CHAT','BADDIE','SPOOKY25','BF25','BFVIP15','BFVIP25'];
+var wholeOrderCodes=['FOUNDER10','SAVE10','VB10','WELCOME15','WELCOMEBACK15','THANKS10','MURPHY15','JO10','KITZEL10','SHEILA10','JESS10','JAZZY10','JUANBODYHEALTH','CHERNANDEZ10','WIZZA','HAILEY10','MISFIT','FOUNDER','BREEZY','DRAGON','JJ10','LIVE','CHAT','BADDIE','SPOOKY25','BF25','CM25','BFVIP15','BFVIP25'];
 
 // NAD+ auto-discount removed
 if((!wsHas()||kitCodeOk())&&promoCode&&promoCodes[promoCode]){
