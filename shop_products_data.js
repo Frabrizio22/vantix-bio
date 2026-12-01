@@ -69,7 +69,7 @@ const VX_PRODUCTS = {
             categoryLabel: 'LYOPHILIZED',
             size: '30mg',
             purity: '≥99%',
-            price: 62,
+            price: 64,
             image: 'images/products/vx-2t-30mg.jpg',
             url: 'products/vx-2t.html',
             inStock: true,  // Back in stock
