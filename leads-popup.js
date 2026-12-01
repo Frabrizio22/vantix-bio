@@ -9,10 +9,8 @@
 
   var SB_URL = 'https://mxhtxcpqgjmgwnurxguv.supabase.co';
   var SB_KEY = 'sb_publishable_S1BVqOpFWobGC2XiJV-E2w_BvJkkIkv';
-  // Black Friday 2026 (Nov 25 to Dec 1 00:00 PST): the welcome offer is BF25 / 25%, then it returns to WELCOME15 / 15% on its own.
-  var BF = Date.now() >= Date.UTC(2026, 10, 25, 0, 0, 0) && Date.now() < Date.UTC(2026, 11, 1, 8, 0, 0);
-  var CODE = BF ? 'BF25' : 'WELCOME15';
-  var PCT = BF ? '25%' : '15%';
+  var CODE = 'WELCOME15';
+  var PCT = '15%';
   var DELAY_MS = 10000;
   var EXIT_MIN_MS = 8000;
   var QUIET_DAYS = 30;
@@ -30,7 +28,7 @@
   // on the list still credit the creator on a later visit. Checkout reads the same key (vxCreator).
   try {
     var pc = (new URLSearchParams(location.search).get('code') || '').toUpperCase();
-    if (/^[A-Z0-9]{2,20}$/.test(pc) && ['WELCOME15', 'WELCOMEBACK15', 'THANKS10', 'BF25', 'CM25', 'BFVIP', 'BFVIP15', 'BFVIP25'].indexOf(pc) < 0) set('vxCreator', JSON.stringify({ c: pc, t: Date.now() }));
+    if (/^[A-Z0-9]{2,20}$/.test(pc) && ['WELCOME15', 'WELCOMEBACK15', 'THANKS10'].indexOf(pc) < 0) set('vxCreator', JSON.stringify({ c: pc, t: Date.now() }));
   } catch (e) {}
   // In-app browsers (TikTok, Instagram, Facebook) sometimes refuse to open a page and send the visitor to Safari/Chrome, which starts with empty
   // storage and loses the creator. So when someone taps a link to another page of ours, carry the saved creator code in that link's address.
@@ -60,7 +58,7 @@
     // A creator link (?code=JO10 and the like) is remembered for 30 days so the welcome offer does not
     // compete with the creator's code on later pages. Checkout reads the same key (vxCreator) to credit the creator.
     var cc = (q.get('code') || '').toUpperCase();
-    if (/^[A-Z0-9]{2,20}$/.test(cc) && ['WELCOME15', 'WELCOMEBACK15', 'THANKS10', 'BF25', 'CM25', 'BFVIP', 'BFVIP15', 'BFVIP25'].indexOf(cc) < 0) set('vxCreator', JSON.stringify({ c: cc, t: Date.now() }));
+    if (/^[A-Z0-9]{2,20}$/.test(cc) && ['WELCOME15', 'WELCOMEBACK15', 'THANKS10'].indexOf(cc) < 0) set('vxCreator', JSON.stringify({ c: cc, t: Date.now() }));
     var cr = JSON.parse(get('vxCreator') || 'null');
     if (cr && cr.c && Date.now() - cr.t < 30 * 86400000) popupOff = true;
   } catch (e) {}
@@ -170,7 +168,7 @@
           '<p class="vxp-k">Vantix Bio</p>' +
           '<h3 id="vxpT"><span class="vxp-big">' + PCT.replace('%', '') + '<span>%</span></span>off <em>your first order.</em></h3>' +
           '<hr class="vxp-rule">' +
-          '<p>Independently tested batch reports,<br>restock notices and new arrivals.<br>' + (BF ? 'Black Friday offer, ends Monday night.<br>' : '') + 'Your code appears the moment you sign up.</p>' +
+          '<p>Independently tested batch reports,<br>restock notices and new arrivals.<br>' + 'Your code appears the moment you sign up.</p>' +
           '<form novalidate>' +
             '<input type="email" id="vxpE" autocomplete="email" inputmode="email" placeholder="Your email address" aria-label="Email address" required>' +
             '<input type="text" class="vxp-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +

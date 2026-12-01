@@ -321,6 +321,10 @@ const VX_PRODUCTS = {
             size: '1000mg',
             purity: '≥99%',
             price: 59,
+            packs: [
+                { label: '1 vial', qty: 1, sku: 'VX-NAD-1000', cartName: 'NAD+ 1000mg', price: 59 },
+                { label: 'Buy 1 Get 1 Free', qty: 2, sku: 'VX-NAD-1000', cartName: 'NAD+ 1000mg', price: 59 }
+            ],
             image: 'images/products/nad-1000mg.jpg',
             url: 'products/nad-1000mg.html',
             inStock: true,
