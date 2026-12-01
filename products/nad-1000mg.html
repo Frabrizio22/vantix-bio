@@ -93,7 +93,7 @@ Shop
 <h1>NAD+ 1000mg</h1>
 
 <div class="meta">
-<div class="price">$67</div>
+<div class="price">$59</div>
 <div class="badge">
 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
 Batch Verified
@@ -150,7 +150,8 @@ This product is intended for laboratory research use only. Not for human consump
 </main>
 
 <div class="cta">
-<button class="btn" onclick="addToCart()">Add to Cart — $68</button>
+<button class="btn" onclick="addToCart(2)">Buy 1, Get 1 Free — 2 vials for $59</button>
+<button class="btn" onclick="addToCart(1)" style="margin-top:10px;background:transparent;color:inherit;border:1px solid currentColor">Add 1 vial — $59</button>
 </div>
 
 <footer>
@@ -160,11 +161,12 @@ This product is intended for laboratory research use only. Not for human consump
 </footer>
 
 <script>
-function addToCart(){
-const product={sku:'VX-NAD-1000',name:'NAD+ 1g',price:67,quantity:1};
+function addToCart(n){
+n=n||1;
+const product={sku:'VX-NAD-1000',name:'NAD+ 1000mg',price:59,quantity:n};
 let cart=JSON.parse(localStorage.getItem('vantixCart')||'[]');
 const existing=cart.find(item=>item.sku===product.sku);
-if(existing){existing.quantity+=1;}else{cart.push(product);}
+if(existing){existing.quantity+=n;existing.price=59;}else{cart.push(product);}
 localStorage.setItem('vantixCart',JSON.stringify(cart));
 vxCartToast('Added to cart');
 }

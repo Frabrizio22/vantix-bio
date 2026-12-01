@@ -2,11 +2,14 @@
 (function () {
   var LINE1 = 'Ships next business day';
   var LINE2 = 'Free shipping on orders over $150';
-  // Black Friday 2026: shows from Nov 25 until Dec 1, 2026 00:00 PST (08:00 UTC), then the normal shipping line returns on its own.
-  var PROMO_START = Date.UTC(2026, 10, 25, 0, 0, 0);
-  var PROMO_END = Date.UTC(2026, 11, 1, 8, 0, 0);
-  var promo = Date.now() >= PROMO_START && Date.now() < PROMO_END;
-  var KEY = promo ? 'vxBfBannerClosed26' : 'vxShipBannerClosed';
+  // Promo mode: set PROMO_ON = false to go back to the plain shipping line everywhere.
+  var PROMO_ON = true;
+  var PROMO_TAG = 'Offer';
+  var PROMO_TEXT = 'Buy 1 NAD+, get 1 free';
+  var PROMO_HREF = '/products/nad-1000mg.html?utm_source=site&utm_medium=banner&utm_campaign=nad-bogo';
+  var PROMO_LABEL = 'BOGO';
+  var promo = PROMO_ON;
+  var KEY = promo ? 'vxPromoBannerClosed-nad-bogo' : 'vxShipBannerClosed';
   try { if (sessionStorage.getItem(KEY)) return; } catch (e) {}
   function build() {
     if (document.getElementById('vxShipBanner')) return;
@@ -31,14 +34,14 @@
     if (promo) {
       bar.classList.add('vx-bf');
       s1 = document.createElement('a'); s1.className = 'vx-bf-main';
-      s1.href = '/shop.html?code=BF25&utm_source=site&utm_medium=banner&utm_campaign=bf-2026';
-      var t = document.createElement('span'); t.className = 'vx-bf-tag'; t.textContent = 'Black Friday';
-      var m = document.createElement('span'); m.className = 'vx-bf-text'; m.textContent = '25% off your first order';
-      var cd = document.createElement('span'); cd.className = 'vx-bf-code'; cd.textContent = 'BF25';
+      s1.href = PROMO_HREF;
+      var t = document.createElement('span'); t.className = 'vx-bf-tag'; t.textContent = PROMO_TAG;
+      var m = document.createElement('span'); m.className = 'vx-bf-text'; m.textContent = PROMO_TEXT;
+      var cd = document.createElement('span'); cd.className = 'vx-bf-code'; cd.textContent = PROMO_LABEL;
       s1.appendChild(t); s1.appendChild(m); s1.appendChild(cd);
     } else { s1 = document.createElement('span'); s1.textContent = LINE1; }
-    var s2 = document.createElement('span'); s2.textContent = promo ? 'Ends Nov 30, 11:59 PM PST' : LINE2; if (promo) s2.className = 'vx-bf-sub';
-    var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', promo ? 'Close Black Friday notice' : 'Close shipping notice'); b.innerHTML = '&times;';
+    var s2 = document.createElement('span'); s2.textContent = LINE2; if (promo) s2.className = 'vx-bf-sub';
+    var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', promo ? 'Close offer notice' : 'Close shipping notice'); b.innerHTML = '&times;';
     b.onclick = function () { bar.remove(); try { sessionStorage.setItem(KEY, '1'); } catch (e) {} };
     bar.appendChild(s1); bar.appendChild(s2); bar.appendChild(b);
     anchor.parentNode.insertBefore(bar, anchor.nextSibling);

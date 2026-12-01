@@ -9,7 +9,7 @@
   var cta = document.querySelector('.cta');
   if (!product || !cta) return;
   var original = cta.innerHTML;
-  var hadAddToCart = /onclick="addToCart\(\)"/.test(original);
+  var hadAddToCart = /onclick="addToCart\(\d*\)"/.test(original);
 
   var css = document.createElement('style');
   css.textContent =
