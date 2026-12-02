@@ -492,7 +492,7 @@ var promoCodes={
 'TIRZ10':{discount:0.10,sku:'VX-TIRZ'},
 'SAVE10':0.10,
 'VB10':0.10,
-'WELCOME15':0.15,
+'WELCOME15':0.15,'VANTIX10':0.10,
 'WELCOMEBACK15':0.15,
 'THANKS10':0.10,
 'BADDIE':0.15,
@@ -574,7 +574,7 @@ var code=getUrlParam('code')||sessionStorage.getItem('vantixPromoCode');if(!code
 // Creator link remembered for 30 days (vxCreator): applies only when no other code is present, so a browser that dropped the tab copy still gets the creator's offer.
 if(!code){code=vxCreatorCode();}
 // Remember which creator's link this visit came from, so the creator is still credited if the customer swaps to a bigger code.
-try{var lc=String(getUrlParam('code')||sessionStorage.getItem('vantixPromoCode')||code||'').toUpperCase();if(lc&&promoCodes[lc]&&['WELCOME15','WELCOMEBACK15','THANKS10','SPOOKY25'].indexOf(lc)<0)vxLinkCreator=lc;}catch(e){}
+try{var lc=String(getUrlParam('code')||sessionStorage.getItem('vantixPromoCode')||code||'').toUpperCase();if(lc&&promoCodes[lc]&&['WELCOME15','WELCOMEBACK15','THANKS10','SPOOKY25','VANTIX10'].indexOf(lc)<0)vxLinkCreator=lc;}catch(e){}
 // Best discount wins: while the Halloween sale runs, SPOOKY25 replaces any smaller code (creator link, popup or email code). A code the customer removed stays removed this session.
 var vxRemoved=false;try{vxRemoved=sessionStorage.getItem('vxPromoRemoved')==='1';}catch(e){}
 try{if(!vxRemoved&&window.vxSale&&vxSale.active&&promoCodes['SPOOKY25']&&(!code||vxPct(String(code).toUpperCase())<vxSale.pct)){code='SPOOKY25';}}catch(e){}
@@ -682,7 +682,7 @@ return subtotal;
 function getDiscount(){
 var subtotal=getSubtotal();
 var discount=0;
-var wholeOrderCodes=['FOUNDER10','SAVE10','VB10','WELCOME15','WELCOMEBACK15','THANKS10','MURPHY15','JO10','KITZEL10','SHEILA10','JESS10','JAZZY10','JUANBODYHEALTH','CHERNANDEZ10','WIZZA','HAILEY10','MISFIT','FOUNDER','BREEZY','DRAGON','JJ10','LIVE','CHAT','BADDIE','SPOOKY25'];
+var wholeOrderCodes=['FOUNDER10','SAVE10','VB10','WELCOME15','VANTIX10','WELCOMEBACK15','THANKS10','MURPHY15','JO10','KITZEL10','SHEILA10','JESS10','JAZZY10','JUANBODYHEALTH','CHERNANDEZ10','WIZZA','HAILEY10','MISFIT','FOUNDER','BREEZY','DRAGON','JJ10','LIVE','CHAT','BADDIE','SPOOKY25'];
 
 // NAD+ auto-discount removed
 if((!wsHas()||kitCodeOk())&&promoCode&&promoCodes[promoCode]){
