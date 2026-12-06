@@ -76,7 +76,7 @@ const batches = {
     ]
 },
 'NHS-GLR20-20260827-01': {
-    name: 'VX-3R 20mg',
+    name: 'VX-3 RT 20mg',
     content: '19.8786',
     contentUnit: 'mg/vial',
     purity: '99',
@@ -112,7 +112,7 @@ const batches = {
     alias: 'NHS-GLR20-20260827-01'
 },
 'VBI-GLT30-20260902-01': {
-    name: 'VX-2T 30mg',
+    name: 'VX-2 TZ 30mg',
     content: '32.89',
     contentUnit: 'mg/vial',
     purity: '99',
@@ -359,7 +359,7 @@ imageUrl: '/coa/VX-RETA20-002-endotoxin.jpg'
 ]
 },
 'NHS-GLR20-20260823-01': {
-name: 'VX-3R 20mg',
+name: 'VX-3 RT 20mg',
 content: '19.7452',
 contentUnit: 'mg/vial',
 purity: '99',
@@ -398,7 +398,7 @@ imageUrl: '/coa/VBI-GLR20-20260823-01.jpg'
 ]
 },
 'VBI-GLR20-20260823-01': {
-name: 'VX-3R 20mg',
+name: 'VX-3 RT 20mg',
 alias: 'NHS-GLR20-20260823-01'
 },
 'VX-RETA20-003': {
