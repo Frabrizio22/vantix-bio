@@ -259,18 +259,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <div class="kit-card">
 
-<div class="kit-vials"><img src="images/products/vx-2t-30mg.jpg" alt="VX-2T 30mg vial" loading="lazy" width="200" height="150"><img src="images/products/vx-3r-20mg.jpg" alt="VX-3R 20mg vial" loading="lazy" width="200" height="150"></div>
+<div class="kit-vials"><img src="images/products/vx-2t-30mg.jpg" alt="VX-2 TZ 30mg vial" loading="lazy" width="200" height="150"><img src="images/products/vx-3r-20mg.jpg" alt="VX-3 RT 20mg vial" loading="lazy" width="200" height="150"></div>
 <div class="kit-header">
 <div class="kit-number">№ 003.03</div>
 <div class="kit-savings">−$24</div>
 </div>
 <div class="kit-label">2 × LYOPHILIZED</div>
-<h2 class="kit-name">VX-2T + VX-3R</h2>
+<h2 class="kit-name">VX-2 TZ + VX-3 RT</h2>
 <p class="kit-desc">Two-vial research bundle.</p>
 <div class="kit-composition-label">Composition</div>
 <div class="kit-items">
-<div class="kit-item">VX-2T · <span class="kit-item-dose">30mg</span></div>
-<div class="kit-item">VX-3R · <span class="kit-item-dose">20mg</span></div>
+<div class="kit-item">VX-2 TZ · <span class="kit-item-dose">30mg</span></div>
+<div class="kit-item">VX-3 RT · <span class="kit-item-dose">20mg</span></div>
 </div>
 <div class="kit-pricing">
 <span class="kit-price">$112</span>
@@ -425,20 +425,20 @@ function addKitToCart() {
   // Add both products to cart
   let cart = JSON.parse(localStorage.getItem('vantixCart') || '[]');
   
-  // Add VX-2T
+  // Add VX-2 TZ
   const tirz = cart.find(item => item.sku === 'VX-TIRZ-30');
   if (tirz) {
     tirz.quantity += 1;
   } else {
-    cart.push({sku: 'VX-TIRZ-30', name: 'VX-2T 30mg', price: 64, quantity: 1});
+    cart.push({sku: 'VX-TIRZ-30', name: 'VX-2 TZ 30mg', price: 64, quantity: 1});
   }
   
-  // Add VX-3R
+  // Add VX-3 RT
   const reta = cart.find(item => item.sku === 'VX-RETA-20');
   if (reta) {
     reta.quantity += 1;
   } else {
-    cart.push({sku: 'VX-RETA-20', name: 'VX-3R 20mg', price: 72, quantity: 1});
+    cart.push({sku: 'VX-RETA-20', name: 'VX-3 RT 20mg', price: 72, quantity: 1});
   }
   
   localStorage.setItem('vantixCart', JSON.stringify(cart));

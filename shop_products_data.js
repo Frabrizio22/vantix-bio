@@ -61,9 +61,9 @@ const VX_PRODUCTS = {
         // METABOLIC SIGNALING research peptides
         {
             sku: 'VX-TIRZ-30',
-            name: 'VX-2T 30mg', 
-            cartName: 'VX-2T 30mg',
-            shortName: 'VX-2T',
+            name: 'VX-2 TZ 30mg', 
+            cartName: 'VX-2 TZ 30mg',
+            shortName: 'VX-2 TZ',
             slug: 'vx-2t',
             category: 'metabolic-research',
             categoryLabel: 'LYOPHILIZED',
@@ -86,9 +86,9 @@ const VX_PRODUCTS = {
         },
         {
             sku: 'VX-RETA-20',
-            name: 'VX-3R 20mg', 
-            cartName: 'VX-3R 20mg',
-            shortName: 'VX-3R',
+            name: 'VX-3 RT 20mg', 
+            cartName: 'VX-3 RT 20mg',
+            shortName: 'VX-3 RT',
             slug: 'vx-3r',
             category: 'metabolic-research',
             categoryLabel: 'LYOPHILIZED',
