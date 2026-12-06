@@ -525,6 +525,11 @@ function wsHas(){return wsKits()>0;}
 // Only affiliate codes (promo_codes.influencer set, 10% whole order) work with 10-vial kits. Keep in sync with Supabase; the server (create_order) is the real check.
 var KIT_CODES=['JO10','KITZEL10','SHEILA10','JESS10','AGTJESS','JAZZY10','JUANBODYHEALTH','CHERNANDEZ10','WIZZA','HAILEY10','MISFIT','DRAGON'];
 function kitCodeOk(){return !!promoCode&&KIT_CODES.indexOf(promoCode)!==-1;}
+// (Dec 5 2026) Affiliate codes: 20% off a NEW customer's first order (no kit lines), 10% after. Display estimate only; create_order decides. vxReturning is set once this browser has placed an order.
+var FIRST_ORDER_PCT=0.20;
+function vxIsReturning(){try{return localStorage.getItem('vxReturning')==='1';}catch(e){return false;}}
+function vxFirstOrderOn(c){return !!c&&KIT_CODES.indexOf(c)!==-1&&!wsHas()&&!vxIsReturning();}
+function vxCodePct(c){return vxFirstOrderOn(c)?Math.max(FIRST_ORDER_PCT,vxPct(c)):vxPct(c);}
 function wsSubtotal(){var t=0;cart.forEach(function(i){if(WS[i.sku])t+=i.price*i.quantity;});return t;}
 function applyWholesale(){var n=wsKits();if(!n)return;var t=n>=5?2:n>=2?1:0;var card=selectedPayment==='credit';
 cart.forEach(function(i){if(WS[i.sku]){var p=WS[i.sku][t];i.price=card?Math.round(p*1.08):p;}});}
@@ -690,7 +695,7 @@ var promoValue=promoCodes[promoCode];
 if(typeof promoValue==='number'){
 if(wholeOrderCodes.indexOf(promoCode)!==-1){
 // Whole order: kits + singles
-discount+=subtotal*promoValue;
+discount+=subtotal*vxCodePct(promoCode);
 }else{
 // Singles only (exclude kits)
 var singlesTotal=0;
@@ -768,7 +773,7 @@ var cr=getCredit();var cRow=document.getElementById('creditRow');if(cr>0){docume
 var discountRow=document.getElementById('discountRow');
 if(discount>0){
 document.getElementById('discount').textContent='-$'+discount.toFixed(2);
-var label=(promoCode&&(!wsHas()||kitCodeOk()))?'Discount ('+promoCode+')':'Zelle Discount (5%)';
+var label=(promoCode&&(!wsHas()||kitCodeOk()))?'Discount ('+promoCode+(vxFirstOrderOn(promoCode)?', first order':'')+')':'Zelle Discount (5%)';
 document.getElementById('discountLabel').textContent=label;
 discountRow.style.display='flex';
 }else{discountRow.style.display='none';}
@@ -877,6 +882,7 @@ return 'VX'+Date.now().toString().slice(-5);
 
 function showConfirmation(paymentMethod){
 // Save order data and redirect to order-received page
+try{localStorage.setItem('vxReturning','1');}catch(e){}
 localStorage.setItem('vantixLastOrder',JSON.stringify({orderNumber:orderNumber,total:getTotal(),items:cart.map(function(item){return {sku:item.sku,name:item.name,price:item.price,quantity:item.quantity};}),paymentMethod:paymentMethod}));
 localStorage.removeItem('vantixCart');
 window.location.href='order-received.html?order='+orderNumber;
@@ -1029,6 +1035,7 @@ body:JSON.stringify(orderData)
 .then(function(data){
 if(data.hpp_url&&data.hpp_params){
 try{sessionStorage.setItem('vxGw',String(Date.now()));}catch(e){}
+try{localStorage.setItem('vxReturning','1');}catch(e){}
 localStorage.setItem('vantixLastOrder',JSON.stringify({orderNumber:orderNumber,total:getTotal(),items:cart.map(function(item){return {sku:item.sku,name:item.name,price:item.price,quantity:item.quantity};}),paymentMethod:'credit_card'}));
 var form=document.createElement('form');
 form.method='POST';
