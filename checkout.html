@@ -528,7 +528,8 @@ function kitCodeOk(){return !!promoCode&&KIT_CODES.indexOf(promoCode)!==-1;}
 // (Dec 5 2026) Affiliate codes: 20% off a NEW customer's first order (no kit lines), 10% after. Display estimate only; create_order decides. vxReturning is set once this browser has placed an order.
 var FIRST_ORDER_PCT=0.20;
 function vxIsReturning(){try{return localStorage.getItem('vxReturning')==='1';}catch(e){return false;}}
-function vxFirstOrderOn(c){return !!c&&KIT_CODES.indexOf(c)!==-1&&!wsHas()&&!vxIsReturning();}
+var FIRST_ORDER_EXTRA=['BREEZY'];
+function vxFirstOrderOn(c){return !!c&&(KIT_CODES.indexOf(c)!==-1||FIRST_ORDER_EXTRA.indexOf(c)!==-1)&&!wsHas()&&!vxIsReturning();}
 function vxCodePct(c){return vxFirstOrderOn(c)?Math.max(FIRST_ORDER_PCT,vxPct(c)):vxPct(c);}
 function wsSubtotal(){var t=0;cart.forEach(function(i){if(WS[i.sku])t+=i.price*i.quantity;});return t;}
 function applyWholesale(){var n=wsKits();if(!n)return;var t=n>=5?2:n>=2?1:0;var card=selectedPayment==='credit';
