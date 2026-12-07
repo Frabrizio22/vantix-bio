@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Research Peptides Catalog | Third-Party Tested | Vantix Bio</title>
 <meta name="description" content="Shop premium lyophilized research peptides, filled in the U.S. and third-party tested for every batch. Ships next business day. Research use only.">
 <link rel="canonical" href="https://vantixbio.com/shop.html">
@@ -29,6 +29,7 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BBBNSQT84M"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-BBBNSQT84M');</script>
 <script src="/vx-analytics.js"></script>
+<script src="/a11y.js" defer></script>
 <style>
 @import url('https://fonts.cdnfonts.com/css/geist');
 *{margin:0;padding:0;box-sizing:border-box}
@@ -293,6 +294,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <nav class="ft-legal" aria-label="Legal">
 <a href="terms.html">Terms</a>
 <a href="privacy.html">Privacy</a>
+<a href="accessibility.html">Accessibility</a>
 <a href="shipping.html">Shipping &amp; Refund Policy</a>
 </nav>
 <p class="ft-ruo"><strong>RUO</strong> &mdash; For research only. Not for human consumption.<br>&copy; 2026 Vantix Bio LLC</p>
@@ -651,7 +653,7 @@ function openNotify(btn, sku, name) {
     <div id="waitlistFormContainer">
       <p id="waitlistProductName" style="font-size:17px;line-height:1.5;color:var(--text);margin-bottom:24px">Enter your email to be notified when this product is back in stock.</p>
       <form class="waitlist-form" onsubmit="submitWaitlist(event)">
-        <input type="email" id="waitlistEmail" class="waitlist-input" placeholder="your@email.com" required>
+        <input type="email" id="waitlistEmail" class="waitlist-input" aria-label="Email address" placeholder="your@email.com" required>
         <button type="submit" id="waitlistSubmit" class="waitlist-submit">Notify Me</button>
       </form>
     </div>
