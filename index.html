@@ -28,6 +28,7 @@ gtag('config','G-BBBNSQT84M',{
 });
 </script>
 <script src="/vx-analytics.js"></script>
+<script src="/a11y.js" defer></script>
 
 <!-- Open Graph / Social Media Preview -->
 <meta property="og:type" content="website">
@@ -478,7 +479,7 @@ ageBtn.addEventListener('click', function() { if (gateAllChecked()) { try { loca
 <div class="menu-inner">
 <div class="menu-search">
 <div class="menu-search-wrap">
-<input type="text" placeholder="Search peptides or batch IDs..." id="menuSearchInput">
+<input type="text" placeholder="Search peptides or batch IDs..." id="menuSearchInput" aria-label="Search peptides or batch IDs">
 <div class="search-results" id="searchResults"></div>
 </div>
 </div>
@@ -751,7 +752,7 @@ body.vx-lb-open{overflow:hidden}
  <form id="hpVerifyForm" action="verify.html" method="get" novalidate>
   <div class="hp-vrow"><label for="hpBatch">Verify a batch</label><span>Printed on your vial label</span></div>
   <div class="hp-fld">
-   <input id="hpBatch" name="batch" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Enter batch number" maxlength="30">
+   <input id="hpBatch" name="batch" type="text" aria-label="Batch number" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Enter batch number" maxlength="30">
    <button class="hp-btn" type="submit">Verify</button>
   </div>
   <div class="hp-try"><span>Try</span><a href="verify.html?product=mots-c">VX-MOTS10-001</a></div>
@@ -1246,6 +1247,7 @@ View full documentation
 <nav class="ft-legal" aria-label="Legal">
 <a href="terms.html">Terms</a>
 <a href="privacy.html">Privacy</a>
+<a href="accessibility.html">Accessibility</a>
 <a href="shipping.html">Shipping &amp; Refund Policy</a>
 </nav>
 <p class="ft-ruo"><strong>RUO</strong> &mdash; For research only. Not for human consumption.<br>&copy; 2026 Vantix Bio LLC</p>
