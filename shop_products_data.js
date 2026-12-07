@@ -69,7 +69,7 @@ const VX_PRODUCTS = {
             categoryLabel: 'LYOPHILIZED',
             size: '30mg',
             purity: '≥99%',
-            price: 64,
+            price: 59,
             image: 'images/products/vx-2t-30mg.jpg',
             url: 'products/vx-2t.html',
             inStock: true,  // Back in stock
@@ -94,7 +94,7 @@ const VX_PRODUCTS = {
             categoryLabel: 'LYOPHILIZED',
             size: '20mg',
             purity: '≥99%',
-            price: 72,
+            price: 67,
             image: 'images/products/vx-3r-20mg.jpg',
             url: 'products/vx-3r.html',
             inStock: true,
