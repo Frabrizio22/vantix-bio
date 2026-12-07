@@ -23,7 +23,7 @@
 	.st16{fill:url(#SVGID_00000161621150633655083080000010612881423978782871_);}
 </style>
 <g>
-	<g>
+	<g transform="translate(109.1,180) scale(0.9) translate(-109.1,-180)">
 		<linearGradient id="SVGID_1_" gradientUnits="userSpaceOnUse" x1="79.4807" y1="180" x2="138.6764" y2="180">
 			<stop  offset="0.0168" style="stop-color:#143054"/>
 			<stop  offset="1" style="stop-color:#3973B0"/>
