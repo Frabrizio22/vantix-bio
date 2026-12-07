@@ -342,11 +342,12 @@ function renderProducts(filter='all'){
       <div class="product-category">${p.categoryLabel}</div>
       <h3 class="product-name">${p.name}</h3>
       <div class="product-meta">${p.size}${p.purity ? ' · ' + p.purity + ' PURE' : ''}</div>
+      ${p.bogoQty ? `<div class="product-meta" style="color:#2b5b9a;font-weight:600">Buy 1, get 1 free</div>` : ''}
       ${p.packs ? `<div class="pack-toggle" onclick="event.stopPropagation()">${p.packs.map((k, i) => `<button type="button" class="pack${i === 0 ? ' on' : ''}" data-sku="${k.sku}" data-name="${k.cartName}" data-price="${k.price}" data-qty="${k.qty}" onclick="pickPack(this)">${k.label}</button>`).join('')}</div>` : ''}
       <div class="product-price">${p.packs ? '$' + p.packs[0].price : (window.vxSale ? vxSale.html(p.price) : '$' + p.price)}</div>
       <div class="product-cta">
         ${inStock
-          ? `<button class="btn btn-dark btn-waitlist" onclick="${p.packs ? 'quickAddPack(this)' : `quickAdd('${p.sku}', '${p.cartName || p.name}', ${p.price})`}; event.stopPropagation()">Add to Cart</button><a href="verify.html?product=${p.slug}" class="coa-link" onclick="event.stopPropagation()" style="text-decoration:none">View COA →</a>`
+          ? `<button class="btn btn-dark btn-waitlist" onclick="${p.bogoQty ? `quickAddBogo('${p.sku}', '${p.cartName || p.name}', ${p.price}, ${p.bogoQty})` : p.packs ? 'quickAddPack(this)' : `quickAdd('${p.sku}', '${p.cartName || p.name}', ${p.price})`}; event.stopPropagation()">Add to Cart</button><a href="verify.html?product=${p.slug}" class="coa-link" onclick="event.stopPropagation()" style="text-decoration:none">View COA →</a>`
           : `<button class="btn btn-dark btn-waitlist" onclick="openNotify(this, '${p.sku}', '${p.shortName}'); event.stopPropagation()">Notify Me</button><a href="products/${p.slug}.html" class="coa-link" onclick="event.stopPropagation()" style="text-decoration:none">View Details →</a>`
         }
       </div>
@@ -515,6 +516,12 @@ function pickPack(btn) {
   card.querySelectorAll('.pack').forEach(b => b.classList.remove('on'));
   btn.classList.add('on');
   card.querySelector('.product-price').textContent = '$' + btn.dataset.price;
+}
+
+function quickAddBogo(sku, productName, price, qty) {
+  currentQuickAddProduct = {sku, name: productName, price};
+  document.getElementById('qtyValue').textContent = String(qty);
+  confirmQuickAdd();
 }
 
 function quickAddPack(btn) {
