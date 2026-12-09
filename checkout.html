@@ -481,7 +481,7 @@ var promoCodes={
 'JO10':0.10,
 'KITZEL10':0.10,
 'SHEILA10':0.10,
-'JESS10':0.10,'AGTJESS':0.10,
+'JESS10':0.10,'AGTJESS':0.10,'BLAKEY':0.10,
 'JAZZY10':0.10,
 'JUANBODYHEALTH':0.10,
 'CHERNANDEZ10':0.10,
@@ -524,7 +524,7 @@ function lineAmt(sku,price,qty){var p=PACKS[sku];if(p&&qty>=p.size){return Math.
 function wsKits(){var n=0;cart.forEach(function(i){if(WS[i.sku])n+=i.quantity;});return n;}
 function wsHas(){return wsKits()>0;}
 // Only affiliate codes (promo_codes.influencer set, 10% whole order) work with 10-vial kits. Keep in sync with Supabase; the server (create_order) is the real check.
-var KIT_CODES=['JO10','KITZEL10','SHEILA10','JESS10','AGTJESS','JAZZY10','JUANBODYHEALTH','CHERNANDEZ10','WIZZA','HAILEY10','MISFIT','DRAGON'];
+var KIT_CODES=['JO10','KITZEL10','SHEILA10','JESS10','AGTJESS','BLAKEY','JAZZY10','JUANBODYHEALTH','CHERNANDEZ10','WIZZA','HAILEY10','MISFIT','DRAGON'];
 function kitCodeOk(){return !!promoCode&&KIT_CODES.indexOf(promoCode)!==-1;}
 // (Dec 5 2026) Affiliate codes: 20% off a NEW customer's first order (no kit lines), 10% after. Display estimate only; create_order decides. vxReturning is set once this browser has placed an order.
 var FIRST_ORDER_PCT=0.20;
@@ -689,7 +689,7 @@ return subtotal;
 function getDiscount(){
 var subtotal=getSubtotal();
 var discount=0;
-var wholeOrderCodes=['FOUNDER10','SAVE10','VB10','WELCOME15','VANTIX10','CW20','WELCOMEBACK15','THANKS10','MURPHY15','JO10','KITZEL10','SHEILA10','JESS10','AGTJESS','JAZZY10','JUANBODYHEALTH','CHERNANDEZ10','WIZZA','HAILEY10','MISFIT','FOUNDER','BREEZY','DRAGON','JJ10','LIVE','CHAT','BADDIE','SPOOKY25'];
+var wholeOrderCodes=['FOUNDER10','SAVE10','VB10','WELCOME15','VANTIX10','CW20','WELCOMEBACK15','THANKS10','MURPHY15','JO10','KITZEL10','SHEILA10','JESS10','AGTJESS','BLAKEY','JAZZY10','JUANBODYHEALTH','CHERNANDEZ10','WIZZA','HAILEY10','MISFIT','FOUNDER','BREEZY','DRAGON','JJ10','LIVE','CHAT','BADDIE','SPOOKY25'];
 
 // NAD+ auto-discount removed
 if((!wsHas()||kitCodeOk())&&promoCode&&promoCodes[promoCode]){
