@@ -345,7 +345,7 @@ function renderProducts(filter='all'){
       ${p.bogoQty && inStock ? '<div class="bogo-badge">BOGO</div>' : ''}
       ${!inStock ? '<div class="oos-label">Out of stock</div>' : ''}
       <div class="product-category">${p.categoryLabel}</div>
-      <h3 class="product-name">${p.name}</h3>
+      <h3 class="product-name">${p.url && p.url !== '#' ? `<a href="${p.url}" style="color:inherit;text-decoration:none">${p.name}</a>` : p.name}</h3>
       <div class="product-meta">${p.size}${p.purity ? ' · ' + p.purity + ' PURE' : ''}</div>
       ${p.packs ? `<div class="pack-toggle" onclick="event.stopPropagation()">${p.packs.map((k, i) => `<button type="button" class="pack${i === 0 ? ' on' : ''}" data-sku="${k.sku}" data-name="${k.cartName}" data-price="${k.price}" data-qty="${k.qty}" onclick="pickPack(this)">${k.label}</button>`).join('')}</div>` : ''}
       <div class="product-price">${p.bogoQty ? `<span class="bogo-was">$${p.price * p.bogoQty}</span>$${p.price}<span class="bogo-for">Buy 1, get 1 free</span>` : p.packs ? '$' + p.packs[0].price : (window.vxSale ? vxSale.html(p.price) : '$' + p.price)}</div>
