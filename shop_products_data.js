@@ -295,7 +295,7 @@ const VX_PRODUCTS = {
             price: 25,
             packs: [
                 { label: '1 vial', qty: 1, sku: 'VX-MOTS-10B', cartName: 'MOTS-c 10mg Batch 002', price: 25 },
-                { label: '4 vials', qty: 4, sku: 'VX-MOTS-10B', cartName: 'MOTS-c 10mg Batch 002', price: 89 }
+                { label: '4 vials', qty: 4, sku: 'VX-MOTS-10B', cartName: 'MOTS-c 10mg Batch 002', price: 79 }
             ],
             image: 'images/products/mots-c-10mg-batch2.jpg',
             url: 'products/mots-c-batch-2.html',

@@ -519,7 +519,7 @@ var currentPrices={
 // 10-vial kits (10 vials of one compound). Display only: the server (create_order) sets the real price.
 var WS={'VX-W-RETA-20':[570,500,450],'VX-W-TIRZ-30':[500,440,400],'VX-W-TESA-10':[440,390,350],'VX-W-NAD-1000':[500,440,400],'VX-W-TB-10':[320,290,260],'VX-W-BPC-10':[255,230,210],'VX-W-GHK-100':[290,260,230],'VX-W-MOTS-10':[270,240,240]};
 // Pack pricing: 4 vials of the same SKU cost less than 4 singles. Display only: the server (create_order) sets the real price.
-var PACKS={'VX-MOTS-10B':{size:4,price:89},'VX-NAD-1000':{size:2,price:59,label:'Buy 1 Get 1 Free'}};
+var PACKS={'VX-MOTS-10B':{size:4,price:79},'VX-NAD-1000':{size:2,price:59,label:'Buy 1 Get 1 Free'}};
 function lineAmt(sku,price,qty){var p=PACKS[sku];if(p&&qty>=p.size){return Math.floor(qty/p.size)*p.price+(qty%p.size)*price;}return price*qty;}
 function wsKits(){var n=0;cart.forEach(function(i){if(WS[i.sku])n+=i.quantity;});return n;}
 function wsHas(){return wsKits()>0;}
