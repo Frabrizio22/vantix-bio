@@ -565,6 +565,9 @@ return;
 }
 }
 
+// Carts saved before the Dec 9 rename still hold the old name
+cart.forEach(function(item){if(item.sku==='VX-BAC-10'){item.name='VX-H2O 10mL';}});
+
 // Validate prices against current prices (prevent stale cached prices)
 cart.forEach(function(item){
 if(item.sku && currentPrices[item.sku] && item.price !== currentPrices[item.sku]){
@@ -855,7 +858,7 @@ document.getElementById('billingZip').setAttribute('required','required');
 
 document.getElementById('name').addEventListener('input',function(){
 var checkbox=document.getElementById('sameAsName');
-if(checkbox.checked){
+if(checkbox&&checkbox.checked){
 document.getElementById('cardholderName').value=this.value;
 }
 });

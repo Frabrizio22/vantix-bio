@@ -339,9 +339,9 @@ const VX_PRODUCTS = {
         // SUPPLIES
         {
             sku: 'VX-BAC-10',
-            name: 'VX-BW 10mL', 
-            cartName: 'VX-BW 10mL',
-            shortName: 'VX-BW',
+            name: 'VX-H2O 10mL', 
+            cartName: 'VX-H2O 10mL',
+            shortName: 'VX-H2O',
             slug: 'vx-bw',
             category: 'supplies',
             categoryLabel: 'LAB SUPPLY',
