@@ -168,7 +168,7 @@ const VX_PRODUCTS = {
             categoryLabel: 'LYOPHILIZED',
             size: '50mg',
             purity: '≥99%',
-            price: 22,
+            price: 25,
             image: 'images/products/ghk-cu-50mg.jpg',
             url: 'products/ghk-cu.html',
             inStock: true,
