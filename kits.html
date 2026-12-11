@@ -159,12 +159,16 @@ footer{background:#0B2545;color:#E8EEF5;padding:32px 24px 20px;font-family:'Geis
 .ft-ruo{font-family:'JetBrains Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.04em;color:rgba(232,238,245,.45);margin:0;line-height:1.7}
 .ft-ruo strong{color:rgba(232,238,245,.6)}
 
-/* four-vial bundle: all four vials in one row, full-width card */
+/* four-vial bundle: 2x2 vials on phones, one row on desktop, full-width card */
 .kit-card.kit-wide{grid-column:1/-1}
-.kit-vials.four{display:grid;grid-template-columns:repeat(4,1fr);height:auto;gap:0;margin-bottom:12px}
-.kit-vials.four img{width:100%;height:auto;max-width:100%;margin:0;clip-path:none;object-fit:contain}
+.kit-vials.four{display:grid;grid-template-columns:1fr 1fr;gap:0;height:auto;margin-bottom:12px;padding:4px 0}
+.kit-vials.four img{width:100%;height:132px;max-width:100%;margin:0;clip-path:none;object-fit:cover;object-position:center 42%}
 .kit-vials.four::after{content:none}
-@media(min-width:768px){.kit-vials.four img{height:150px}}
+.kit-vials.four img:nth-child(n+3){border-top:1px solid rgba(10,22,40,.06)}
+.kit-vials.four img:nth-child(odd){border-right:1px solid rgba(10,22,40,.06)}
+.kit-wide .kit-items{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}
+.kit-wide .kit-pct{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;font-weight:600;color:#047857;background:#ECFDF5;border-radius:4px;padding:3px 7px;align-self:center}
+@media(min-width:768px){.kit-vials.four{grid-template-columns:repeat(4,1fr)}.kit-vials.four img{height:150px;border:0!important;object-fit:contain}.kit-wide .kit-items{display:block}}
 </style>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -274,7 +278,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 <div class="kit-label">4 × LYOPHILIZED</div>
 <h2 class="kit-name">BPC-157 + TB-500 + KPV + GHK-Cu</h2>
-<p class="kit-desc">Four-vial research bundle.</p>
+<p class="kit-desc">Four separate vials, each with its own COA.</p>
 <div class="kit-composition-label">Composition</div>
 <div class="kit-items">
 <div class="kit-item">BPC-157 · <span class="kit-item-dose">10mg</span></div>
@@ -285,6 +289,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="kit-pricing">
 <span class="kit-price">$79</span>
 <span class="kit-price-regular">$128</span>
+<span class="kit-pct">38% OFF</span>
 </div>
 <button class="btn" onclick="addFourToCart()">Add to Cart — $79</button>
 </div>
