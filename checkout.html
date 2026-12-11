@@ -513,7 +513,7 @@ var currentPrices={
 'VX-TIRZ-30':59,'VX-RETA-20':67,'VX-SEMA-10':42,'VX-BPC-10':30,'VX-TB-10':38,
 'VX-GHK-100':34,'VX-GHK-50':25,'VX-CJC-5':29,'VX-IPA-5':28,'VX-TESA-10':49,'VX-KPV-10':35,'VX-MOTS-10':32,'VX-MOTS-10B':25,
 'VX-NAD-1000':59,'VX01':10,
-'VX-KIT-TISSUE':58,'VX-KIT-GH':48,'VX-KIT-NEXTGEN':112,'VX-KIT-MITO':72
+'VX-KIT-TISSUE':58,'VX-KIT-GH':48,'VX-KIT-NEXTGEN':112,'VX-KIT-MITO':72,'VX-KIT-FOUR':79
 };
 
 // 10-vial kits (10 vials of one compound). Display only: the server (create_order) sets the real price.
@@ -597,6 +597,7 @@ function saveCart(){localStorage.setItem('vantixCart',JSON.stringify(cart));}
 // Auto-bundle cart items into kits when applicable
 function autoBundleKits(){
 var kits=[
+{name:'BPC-157 + TB-500 + KPV + GHK-Cu Bundle (10mg + 10mg + 10mg + 50mg)',price:79,skus:['VX-BPC-10','VX-TB-10','VX-KPV-10','VX-GHK-50'],newSku:'VX-KIT-FOUR'},
 {name:'BPC-157 + TB-500 Bundle (10mg + 10mg)',price:58,skus:['VX-BPC-10','VX-TB-10'],newSku:'VX-KIT-REPAIR'},
 {name:'CJC-1295 + Ipamorelin Bundle (5mg + 5mg)',price:48,skus:['VX-CJC-5','VX-IPA-5'],newSku:'VX-KIT-GH'},
 {name:'VX-2 TZ + VX-3 RT Bundle (30mg + 20mg)',price:112,skus:['VX-TIRZ-30','VX-RETA-20'],newSku:'VX-KIT-NEXTGEN'},
@@ -604,19 +605,15 @@ var kits=[
 ];
 for(var k=0;k<kits.length;k++){
 var kit=kits[k];
-var item1=cart.find(item=>item.sku===kit.skus[0]);
-var item2=cart.find(item=>item.sku===kit.skus[1]);
-if(item1&&item2){
-var bundleQty=Math.min(item1.quantity,item2.quantity);
+var items=kit.skus.map(function(sku){return cart.find(function(item){return item.sku===sku;});});
+if(items.some(function(it){return !it;}))continue;
+var bundleQty=Math.min.apply(null,items.map(function(it){return it.quantity;}));
 if(bundleQty>0){
-item1.quantity-=bundleQty;
-item2.quantity-=bundleQty;
-var existing=cart.find(item=>item.sku===kit.newSku);
+items.forEach(function(it){it.quantity-=bundleQty;});
+var existing=cart.find(function(item){return item.sku===kit.newSku;});
 if(existing){existing.quantity+=bundleQty;}
 else{cart.push({sku:kit.newSku,name:kit.name,price:kit.price,quantity:bundleQty});}
-if(item1.quantity===0)cart=cart.filter(item=>item.sku!==kit.skus[0]);
-if(item2.quantity===0)cart=cart.filter(item=>item.sku!==kit.skus[1]);
-}
+cart=cart.filter(function(item){return item.quantity>0;});
 }
 }
 saveCart();
