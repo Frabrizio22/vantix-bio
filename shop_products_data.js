@@ -431,6 +431,19 @@ const VX_PRODUCTS = {
             inStock: true
         },
         {
+            id: 'four-vial',
+            name: 'BPC-157 + TB-500 + KPV + GHK-Cu Bundle',
+            shortName: 'BPC-157 + TB-500 + KPV + GHK-Cu',
+            description: 'Four-vial research bundle',
+            clinicalNote: 'BPC-157 10mg + TB-500 10mg + KPV 10mg + GHK-Cu 50mg, four separate vials',
+            products: ['VX-BPC-10', 'VX-TB-10', 'VX-KPV-10', 'VX-GHK-50'],
+            regularPrice: 128,
+            stackPrice: 79,
+            discount: 38.3,
+            savings: 49,
+            category: 'combo'
+        },
+        {
             id: 'multi-system',
             name: 'Multi-System Research Kit',
             shortName: 'GHK-Cu + BPC-157 + NAD+',

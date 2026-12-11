@@ -158,6 +158,13 @@ footer{background:#0B2545;color:#E8EEF5;padding:32px 24px 20px;font-family:'Geis
 .ft-legal a{color:rgba(232,238,245,.6)}
 .ft-ruo{font-family:'JetBrains Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.04em;color:rgba(232,238,245,.45);margin:0;line-height:1.7}
 .ft-ruo strong{color:rgba(232,238,245,.6)}
+
+/* four-vial bundle: all four vials in one row, full-width card */
+.kit-card.kit-wide{grid-column:1/-1}
+.kit-vials.four{display:grid;grid-template-columns:repeat(4,1fr);height:auto;gap:0;margin-bottom:12px}
+.kit-vials.four img{width:100%;height:auto;max-width:100%;margin:0;clip-path:none;object-fit:contain}
+.kit-vials.four::after{content:none}
+@media(min-width:768px){.kit-vials.four img{height:150px}}
 </style>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -246,7 +253,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="hero">
 <div class="chapter">Chapter 003</div>
 <h1>Research Bundles</h1>
-<p style="margin-top:20px;font-size:15px;line-height:1.6;color:rgba(10,22,40,.7);max-width:650px">Two compounds per bundle, shipped as separate vials. Each vial has its own batch COA, third-party verified.</p>
+<p style="margin-top:20px;font-size:15px;line-height:1.6;color:rgba(10,22,40,.7);max-width:650px">Two to four compounds per bundle, shipped as separate vials. Each vial has its own batch COA, third-party verified.</p>
 </div>
 
 <div class="why-section">
@@ -257,6 +264,30 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 
 <div class="kits-grid">
+
+<div class="kit-card kit-wide">
+
+<div class="kit-vials four"><img src="images/products/sm/bpc-157-10mg.jpg" alt="BPC-157 10mg vial" loading="lazy" width="200" height="150"><img src="images/products/sm/tb-500-10mg.jpg" alt="TB-500 10mg vial" loading="lazy" width="200" height="150"><img src="images/products/sm/kpv-10mg.jpg" alt="KPV 10mg vial" loading="lazy" width="200" height="150"><img src="images/products/sm/ghk-cu-50mg.jpg" alt="GHK-Cu 50mg vial" loading="lazy" width="200" height="150"></div>
+<div class="kit-header">
+<div class="kit-number">№ 003.05</div>
+<div class="kit-savings">−$49</div>
+</div>
+<div class="kit-label">4 × LYOPHILIZED</div>
+<h2 class="kit-name">BPC-157 + TB-500 + KPV + GHK-Cu</h2>
+<p class="kit-desc">Four-vial research bundle.</p>
+<div class="kit-composition-label">Composition</div>
+<div class="kit-items">
+<div class="kit-item">BPC-157 · <span class="kit-item-dose">10mg</span></div>
+<div class="kit-item">TB-500 · <span class="kit-item-dose">10mg</span></div>
+<div class="kit-item">KPV · <span class="kit-item-dose">10mg</span></div>
+<div class="kit-item">GHK-Cu · <span class="kit-item-dose">50mg</span></div>
+</div>
+<div class="kit-pricing">
+<span class="kit-price">$79</span>
+<span class="kit-price-regular">$128</span>
+</div>
+<button class="btn" onclick="addFourToCart()">Add to Cart — $79</button>
+</div>
 
 <div class="kit-card">
 
@@ -408,6 +439,15 @@ if (cartBtn) cartBtn.onclick = () => window.location.href = 'checkout.html';
 function addRepairToCart() {
   var cart = JSON.parse(localStorage.getItem('vantixCart') || '[]');
   [['VX-BPC-10','BPC-157 10mg',30],['VX-TB-10','TB-500 10mg',38]].forEach(function(p){
+    var e = cart.find(function(i){ return i.sku === p[0]; });
+    if (e) { e.quantity = (e.quantity||0) + 1; } else { cart.push({sku:p[0], name:p[1], price:p[2], quantity:1}); }
+  });
+  localStorage.setItem('vantixCart', JSON.stringify(cart));
+  vxCartToast('Bundle added to cart');
+}
+function addFourToCart() {
+  var cart = JSON.parse(localStorage.getItem('vantixCart') || '[]');
+  [['VX-BPC-10','BPC-157 10mg',30],['VX-TB-10','TB-500 10mg',38],['VX-KPV-10','KPV 10mg',35],['VX-GHK-50','GHK-Cu 50mg',25]].forEach(function(p){
     var e = cart.find(function(i){ return i.sku === p[0]; });
     if (e) { e.quantity = (e.quantity||0) + 1; } else { cart.push({sku:p[0], name:p[1], price:p[2], quantity:1}); }
   });
