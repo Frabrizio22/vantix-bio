@@ -527,7 +527,7 @@ steps.push(labs.length === 1 ? 'CONNECTING TO ' + labs[0] : 'CONNECTING TO LAB R
 steps.push('MATCHING BATCH ID TO LAB REPORT');
 if (hplc) steps.push('LOADING HPLC DATA');
 if (b.content && b.contentUnit) steps.push('LOADING CONTENT RESULTS');
-if (b.endotoxin === 'Pass' && /Microbials/i.test(b.endotoxinSpec || '')) steps.push('REVIEWING SAFETY PANEL');
+if (b.endotoxin === 'Pass' && /Microbials/i.test(b.endotoxinSpec || '')) steps.push('REVIEWING CONTAMINANT PANEL');
 else if (b.endotoxin && /^\s*[<≤]?\s*\d/.test(b.endotoxin)) steps.push('REVIEWING ENDOTOXIN RESULT');
 steps.push('RETRIEVING ORIGINAL COA', '✓ VERIFICATION COMPLETE');
 return steps;
@@ -599,7 +599,7 @@ document.getElementById('verifiedDate').textContent = 'Verified ' + batch.tested
 
 // Build stats (conditionally show safety/endotoxin)
 const endotoxinHtml = (batch.endotoxin && batch.endotoxin !== 'Not tested' && batch.endotoxin !== 'Not applicable') 
-  ? `<div class="stat"><div class="stat-label">${batch.endotoxinSpec ? 'Safety Panel' : 'Endotoxin'}</div><div class="stat-value">${batch.endotoxin}</div><div class="stat-unit">${batch.endotoxinUnit}</div><div class="stat-spec">${batch.endotoxinSpec}</div></div>`
+  ? `<div class="stat"><div class="stat-label">${batch.endotoxinSpec ? 'Contaminant Panel' : 'Endotoxin'}</div><div class="stat-value">${batch.endotoxin}</div><div class="stat-unit">${batch.endotoxinUnit}</div><div class="stat-spec">${batch.endotoxinSpec}</div></div>`
   : '';
 
 const statsHtml = `
