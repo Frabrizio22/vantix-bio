@@ -263,7 +263,7 @@ const VX_PRODUCTS = {
             cartName: 'KPV 10mg',
             shortName: 'KPV',
             slug: 'kpv',
-            category: 'regen',
+            category: 'tissue-repair',
             categoryLabel: 'LYOPHILIZED',
             size: '10mg',
             purity: '≥99%',
