@@ -169,6 +169,12 @@ footer{background:#0B2545;color:#E8EEF5;padding:32px 24px 20px;font-family:'Geis
 .kit-savings{font-size:11px;font-weight:600}
 .kit-card.is-out .kit-pct,.kit-card.is-out .kit-savings{opacity:.45}
 @media(min-width:768px){.kit-vials.four img{height:150px;object-fit:contain}.kit-wide .kit-items{display:block}}
+/* polish: shorter vial zone on phones, larger savings/dose text, heavier names */
+@media(max-width:767px){.kit-vials:not(.four){height:162px}.kit-vials:not(.four) img{height:162px;margin:0 -57px}}
+.kit-savings{font-size:13px}
+.kit-item-dose{font-size:12px}
+@media(max-width:767px){.kit-item{font-size:14px}.kit-item-dose{font-size:13px}}
+.kit-name{font-weight:500}
 </style>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
