@@ -257,6 +257,31 @@ const VX_PRODUCTS = {
             }
         },
 
+        {
+            sku: 'VX-KPV-10',
+            name: 'KPV 10mg', 
+            cartName: 'KPV 10mg',
+            shortName: 'KPV',
+            slug: 'kpv',
+            category: 'tissue-repair',
+            categoryLabel: 'LYOPHILIZED',
+            size: '10mg',
+            purity: '≥99%',
+            price: 35,
+            image: 'images/products/kpv-10mg.jpg',
+            url: 'products/kpv.html',
+            inStock: true,
+            dualTested: false,
+            get stock() {
+                const status = getStockStatus(this.sku);
+                return status ? status.stock : null;
+            },
+            get isInStock() {
+                const status = getStockStatus(this.sku);
+                return status !== null ? status.inStock : this.inStock;
+            }
+        },
+
         // METABOLIC - Mitochondrial & cellular energy peptides
         {
             sku: 'VX-MOTS-10',
