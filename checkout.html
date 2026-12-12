@@ -511,7 +511,7 @@ function getUrlParam(name){var params=new URLSearchParams(window.location.search
 // Current prices - validates cart against stale/cached prices
 var currentPrices={
 'VX-TIRZ-30':59,'VX-RETA-20':67,'VX-SEMA-10':42,'VX-BPC-10':30,'VX-TB-10':38,
-'VX-GHK-100':34,'VX-GHK-50':25,'VX-CJC-5':29,'VX-IPA-5':28,'VX-TESA-10':49,'VX-KPV-10':35,'VX-AMQ-50':40,'VX-KIT-SET4':89,'VX-KIT-MG':39,'VX-MOTS-10':32,'VX-MOTS-10B':25,
+'VX-GHK-100':34,'VX-GHK-50':25,'VX-CJC-5':29,'VX-IPA-5':28,'VX-TESA-10':49,'VX-KPV-10':35,'VX-AMQ-50':40,'VX-MOTS-10':32,'VX-MOTS-10B':25,
 'VX-NAD-1000':59,'VX01':10,
 'VX-KIT-TISSUE':58,'VX-KIT-GH':48,'VX-KIT-NEXTGEN':112,'VX-KIT-MITO':72,'VX-KIT-FOUR':79
 };
@@ -597,12 +597,10 @@ function saveCart(){localStorage.setItem('vantixCart',JSON.stringify(cart));}
 // Auto-bundle cart items into kits when applicable
 function autoBundleKits(){
 var kits=[
-{name:'MOTS-c + KPV + GHK-Cu + 5-Amino 1MQ Bundle (10mg + 10mg + 50mg + 50mg)',price:89,skus:['VX-MOTS-10B','VX-KPV-10','VX-GHK-50','VX-AMQ-50'],newSku:'VX-KIT-SET4'},
 {name:'BPC-157 + TB-500 + KPV + GHK-Cu Bundle (10mg + 10mg + 10mg + 50mg)',price:79,skus:['VX-BPC-10','VX-TB-10','VX-KPV-10','VX-GHK-50'],newSku:'VX-KIT-FOUR'},
 {name:'BPC-157 + TB-500 Bundle (10mg + 10mg)',price:58,skus:['VX-BPC-10','VX-TB-10'],newSku:'VX-KIT-REPAIR'},
 {name:'CJC-1295 + Ipamorelin Bundle (5mg + 5mg)',price:48,skus:['VX-CJC-5','VX-IPA-5'],newSku:'VX-KIT-GH'},
 {name:'VX-2 TZ + VX-3 RT Bundle (30mg + 20mg)',price:112,skus:['VX-TIRZ-30','VX-RETA-20'],newSku:'VX-KIT-NEXTGEN'},
-{name:'MOTS-c + GHK-Cu Bundle (10mg + 50mg)',price:39,skus:['VX-MOTS-10B','VX-GHK-50'],newSku:'VX-KIT-MG'},
 {name:'NAD+ + MOTS-C Bundle (1000mg + 10mg)',price:72,skus:['VX-NAD-1000','VX-MOTS-10B'],newSku:'VX-KIT-MITO'}
 ];
 for(var k=0;k<kits.length;k++){

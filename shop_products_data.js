@@ -449,32 +449,6 @@ const VX_PRODUCTS = {
             inStock: true
         },
         {
-            id: 'set-four',
-            name: 'MOTS-c + KPV + GHK-Cu + 5-Amino 1MQ Bundle',
-            shortName: 'MOTS-c + KPV + GHK-Cu + 5-Amino 1MQ',
-            description: 'Four-vial research bundle',
-            clinicalNote: 'MOTS-c 10mg + KPV 10mg + GHK-Cu 50mg + 5-Amino 1MQ 50mg, four separate vials',
-            products: ['VX-MOTS-10B', 'VX-KPV-10', 'VX-GHK-50', 'VX-AMQ-50'],
-            regularPrice: 125,
-            stackPrice: 89,
-            discount: 28.8,
-            savings: 36,
-            category: 'combo'
-        },
-        {
-            id: 'mots-ghk',
-            name: 'MOTS-c + GHK-Cu Bundle',
-            shortName: 'MOTS-c + GHK-Cu',
-            description: 'Two-vial research bundle',
-            clinicalNote: 'MOTS-c 10mg + GHK-Cu 50mg, two separate vials',
-            products: ['VX-MOTS-10B', 'VX-GHK-50'],
-            regularPrice: 50,
-            stackPrice: 39,
-            discount: 22,
-            savings: 11,
-            category: 'combo'
-        },
-        {
             id: 'four-vial',
             name: 'BPC-157 + TB-500 + KPV + GHK-Cu Bundle',
             shortName: 'BPC-157 + TB-500 + KPV + GHK-Cu',
