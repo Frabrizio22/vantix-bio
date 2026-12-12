@@ -282,6 +282,31 @@ const VX_PRODUCTS = {
             }
         },
 
+        {
+            sku: 'VX-AMQ-50',
+            name: '5-Amino 1MQ 50mg',
+            cartName: '5-Amino 1MQ 50mg',
+            shortName: '5-Amino 1MQ',
+            slug: '5-amino-1mq',
+            category: 'tissue-repair',
+            categoryLabel: 'LYOPHILIZED',
+            size: '50mg',
+            purity: '≥99%',
+            price: 40,
+            image: 'images/products/5-amino-1mq-50mg.jpg',
+            url: 'products/5-amino-1mq.html',
+            inStock: true,
+            dualTested: false,
+            get stock() {
+                const status = getStockStatus(this.sku);
+                return status ? status.stock : null;
+            },
+            get isInStock() {
+                const status = getStockStatus(this.sku);
+                return status !== null ? status.inStock : this.inStock;
+            }
+        },
+
         // METABOLIC - Mitochondrial & cellular energy peptides
         {
             sku: 'VX-MOTS-10',
