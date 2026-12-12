@@ -59,6 +59,31 @@ function getStockStatus(sku) {
 const VX_PRODUCTS = {
     phase1: [
         // METABOLIC SIGNALING research peptides
+        // Shop order: best sellers first, then current promotions, then the rest
+        {
+            sku: 'VX-RETA-20',
+            name: 'VX-3 RT 20mg', 
+            cartName: 'VX-3 RT 20mg',
+            shortName: 'VX-3 RT',
+            slug: 'vx-3r',
+            category: 'metabolic-research',
+            categoryLabel: 'LYOPHILIZED',
+            size: '20mg',
+            purity: '≥99%',
+            price: 67,
+            image: 'images/products/vx-3r-20mg.jpg',
+            url: 'products/vx-3r.html',
+            inStock: true,
+            dualTested: true,
+            get stock() {
+                const status = getStockStatus(this.sku);
+                return status ? status.stock : null;
+            },
+            get isInStock() {
+                const status = getStockStatus(this.sku);
+                return status !== null ? status.inStock : this.inStock;
+            }
+        },
         {
             sku: 'VX-TIRZ-30',
             name: 'VX-2 TZ 30mg', 
@@ -85,18 +110,22 @@ const VX_PRODUCTS = {
             }
         },
         {
-            sku: 'VX-RETA-20',
-            name: 'VX-3 RT 20mg', 
-            cartName: 'VX-3 RT 20mg',
-            shortName: 'VX-3 RT',
-            slug: 'vx-3r',
-            category: 'metabolic-research',
-            categoryLabel: 'LYOPHILIZED',
-            size: '20mg',
-            purity: '≥99%',
-            price: 67,
-            image: 'images/products/vx-3r-20mg.jpg',
-            url: 'products/vx-3r.html',
+            sku: 'VX-MOTS-10B',
+            name: 'MOTS-c 10mg, Batch 002',
+            cartName: 'MOTS-c 10mg Batch 002',
+            shortName: 'MOTS-c Batch 002',
+            slug: 'mots-c-batch-2',
+            category: 'metabolic',
+            categoryLabel: 'LIMITED BATCH',
+            size: '10mg',
+            purity: '98.939%',
+            price: 25,
+            packs: [
+                { label: '1 vial', qty: 1, sku: 'VX-MOTS-10B', cartName: 'MOTS-c 10mg Batch 002', price: 25, was: 25 },
+                { label: '4 vials', qty: 4, sku: 'VX-MOTS-10B', cartName: 'MOTS-c 10mg Batch 002', price: 79, was: 100 }
+            ],
+            image: 'images/products/mots-c-10mg-batch2.jpg',
+            url: 'products/mots-c-batch-2.html',
             inStock: true,
             dualTested: true,
             get stock() {
@@ -108,8 +137,82 @@ const VX_PRODUCTS = {
                 return status !== null ? status.inStock : this.inStock;
             }
         },
-
-        // Research peptides (internal slug: tissue-repair)
+        {
+            sku: 'VX-GHK-50',
+            name: 'GHK-Cu 50mg', 
+            cartName: 'GHK-Cu 50mg',
+            shortName: 'GHK-Cu',
+            slug: 'ghk-cu',
+            category: 'tissue-repair',
+            categoryLabel: 'LYOPHILIZED',
+            size: '50mg',
+            purity: '≥99%',
+            price: 25,
+            packs: [
+                { label: '1 vial', qty: 1, sku: 'VX-GHK-50', cartName: 'GHK-Cu 50mg', price: 25, was: 25 },
+                { label: '2 vials', qty: 2, sku: 'VX-GHK-50', cartName: 'GHK-Cu 50mg', price: 44, was: 50 }
+            ],
+            image: 'images/products/ghk-cu-50mg.jpg',
+            url: 'products/ghk-cu.html',
+            inStock: true,
+            dualTested: true,
+            get stock() {
+                const status = getStockStatus(this.sku);
+                return status ? status.stock : null;
+            },
+            get isInStock() {
+                const status = getStockStatus(this.sku);
+                return status !== null ? status.inStock : this.inStock;
+            }
+        },
+        {
+            sku: 'VX-KPV-10',
+            name: 'KPV 10mg', 
+            cartName: 'KPV 10mg',
+            shortName: 'KPV',
+            slug: 'kpv',
+            category: 'tissue-repair',
+            categoryLabel: 'LYOPHILIZED',
+            size: '10mg',
+            purity: '≥99%',
+            price: 35,
+            image: 'images/products/kpv-10mg.jpg',
+            url: 'products/kpv.html',
+            inStock: true,
+            dualTested: false,
+            get stock() {
+                const status = getStockStatus(this.sku);
+                return status ? status.stock : null;
+            },
+            get isInStock() {
+                const status = getStockStatus(this.sku);
+                return status !== null ? status.inStock : this.inStock;
+            }
+        },
+        {
+            sku: 'VX-AMQ-50',
+            name: '5-Amino 1MQ 50mg',
+            cartName: '5-Amino 1MQ 50mg',
+            shortName: '5-Amino 1MQ',
+            slug: '5-amino-1mq',
+            category: 'tissue-repair',
+            categoryLabel: 'LYOPHILIZED',
+            size: '50mg',
+            purity: '≥99%',
+            price: 40,
+            image: 'images/products/5-amino-1mq-50mg.jpg',
+            url: 'products/5-amino-1mq.html',
+            inStock: true,
+            dualTested: false,
+            get stock() {
+                const status = getStockStatus(this.sku);
+                return status ? status.stock : null;
+            },
+            get isInStock() {
+                const status = getStockStatus(this.sku);
+                return status !== null ? status.inStock : this.inStock;
+            }
+        },
         {
             sku: 'VX-BPC-10',
             name: 'BPC-157 10mg', 
@@ -159,20 +262,20 @@ const VX_PRODUCTS = {
             }
         },
         {
-            sku: 'VX-GHK-50',
-            name: 'GHK-Cu 50mg', 
-            cartName: 'GHK-Cu 50mg',
-            shortName: 'GHK-Cu',
-            slug: 'ghk-cu',
-            category: 'tissue-repair',
+            sku: 'VX-TESA-10',
+            name: 'Tesamorelin 10mg', 
+            cartName: 'Tesa 10mg',
+            shortName: 'Tesamorelin',
+            slug: 'tesamorelin',
+            category: 'gh-peptides',
             categoryLabel: 'LYOPHILIZED',
-            size: '50mg',
+            size: '10mg',
             purity: '≥99%',
-            price: 25,
-            image: 'images/products/ghk-cu-50mg.jpg',
-            url: 'products/ghk-cu.html',
+            price: 49,
+            image: 'images/products/tesamorelin-10mg.jpg',
+            url: 'products/tesamorelin.html',
             inStock: true,
-            dualTested: true,
+            dualTested: false,
             get stock() {
                 const status = getStockStatus(this.sku);
                 return status ? status.stock : null;
@@ -182,8 +285,31 @@ const VX_PRODUCTS = {
                 return status !== null ? status.inStock : this.inStock;
             }
         },
-
-        // GH AXIS - Growth hormone secretagogues & modulators
+        {
+            sku: 'VX-NAD-1000',
+            name: 'NAD+ 1000mg', 
+            cartName: 'NAD+ 1000mg',
+            shortName: 'NAD+',
+            slug: 'nad-1000mg',
+            category: 'metabolic',
+            categoryLabel: 'LYOPHILIZED',
+            size: '1000mg',
+            purity: '≥99%',
+            price: 59,
+            bogoQty: 2,
+            image: 'images/products/nad-1000mg.jpg',
+            url: 'products/nad-1000mg.html',
+            inStock: true,
+            dualTested: false,
+            get stock() {
+                const status = getStockStatus(this.sku);
+                return status ? status.stock : null;
+            },
+            get isInStock() {
+                const status = getStockStatus(this.sku);
+                return status !== null ? status.inStock : this.inStock;
+            }
+        },
         {
             sku: 'VX-CJC-5',
             name: 'CJC-1295 (No DAC) 5mg', 
@@ -233,82 +359,6 @@ const VX_PRODUCTS = {
             }
         },
         {
-            sku: 'VX-TESA-10',
-            name: 'Tesamorelin 10mg', 
-            cartName: 'Tesa 10mg',
-            shortName: 'Tesamorelin',
-            slug: 'tesamorelin',
-            category: 'gh-peptides',
-            categoryLabel: 'LYOPHILIZED',
-            size: '10mg',
-            purity: '≥99%',
-            price: 49,
-            image: 'images/products/tesamorelin-10mg.jpg',
-            url: 'products/tesamorelin.html',
-            inStock: true,
-            dualTested: false,
-            get stock() {
-                const status = getStockStatus(this.sku);
-                return status ? status.stock : null;
-            },
-            get isInStock() {
-                const status = getStockStatus(this.sku);
-                return status !== null ? status.inStock : this.inStock;
-            }
-        },
-
-        {
-            sku: 'VX-KPV-10',
-            name: 'KPV 10mg', 
-            cartName: 'KPV 10mg',
-            shortName: 'KPV',
-            slug: 'kpv',
-            category: 'tissue-repair',
-            categoryLabel: 'LYOPHILIZED',
-            size: '10mg',
-            purity: '≥99%',
-            price: 35,
-            image: 'images/products/kpv-10mg.jpg',
-            url: 'products/kpv.html',
-            inStock: true,
-            dualTested: false,
-            get stock() {
-                const status = getStockStatus(this.sku);
-                return status ? status.stock : null;
-            },
-            get isInStock() {
-                const status = getStockStatus(this.sku);
-                return status !== null ? status.inStock : this.inStock;
-            }
-        },
-
-        {
-            sku: 'VX-AMQ-50',
-            name: '5-Amino 1MQ 50mg',
-            cartName: '5-Amino 1MQ 50mg',
-            shortName: '5-Amino 1MQ',
-            slug: '5-amino-1mq',
-            category: 'tissue-repair',
-            categoryLabel: 'LYOPHILIZED',
-            size: '50mg',
-            purity: '≥99%',
-            price: 40,
-            image: 'images/products/5-amino-1mq-50mg.jpg',
-            url: 'products/5-amino-1mq.html',
-            inStock: true,
-            dualTested: false,
-            get stock() {
-                const status = getStockStatus(this.sku);
-                return status ? status.stock : null;
-            },
-            get isInStock() {
-                const status = getStockStatus(this.sku);
-                return status !== null ? status.inStock : this.inStock;
-            }
-        },
-
-        // METABOLIC - Mitochondrial & cellular energy peptides
-        {
             sku: 'VX-MOTS-10',
             name: 'MOTS-c 10mg', 
             cartName: 'MOTS-C 10mg',
@@ -323,59 +373,6 @@ const VX_PRODUCTS = {
             url: 'products/mots-c.html',
             inStock: false,
             dualTested: true,
-            get stock() {
-                const status = getStockStatus(this.sku);
-                return status ? status.stock : null;
-            },
-            get isInStock() {
-                const status = getStockStatus(this.sku);
-                return status !== null ? status.inStock : this.inStock;
-            }
-        },
-        {
-            sku: 'VX-MOTS-10B',
-            name: 'MOTS-c 10mg, Batch 002',
-            cartName: 'MOTS-c 10mg Batch 002',
-            shortName: 'MOTS-c Batch 002',
-            slug: 'mots-c-batch-2',
-            category: 'metabolic',
-            categoryLabel: 'LIMITED BATCH',
-            size: '10mg',
-            purity: '98.939%',
-            price: 25,
-            packs: [
-                { label: '1 vial', qty: 1, sku: 'VX-MOTS-10B', cartName: 'MOTS-c 10mg Batch 002', price: 25 },
-                { label: '4 vials', qty: 4, sku: 'VX-MOTS-10B', cartName: 'MOTS-c 10mg Batch 002', price: 79 }
-            ],
-            image: 'images/products/mots-c-10mg-batch2.jpg',
-            url: 'products/mots-c-batch-2.html',
-            inStock: true,
-            dualTested: true,
-            get stock() {
-                const status = getStockStatus(this.sku);
-                return status ? status.stock : null;
-            },
-            get isInStock() {
-                const status = getStockStatus(this.sku);
-                return status !== null ? status.inStock : this.inStock;
-            }
-        },
-        {
-            sku: 'VX-NAD-1000',
-            name: 'NAD+ 1000mg', 
-            cartName: 'NAD+ 1000mg',
-            shortName: 'NAD+',
-            slug: 'nad-1000mg',
-            category: 'metabolic',
-            categoryLabel: 'LYOPHILIZED',
-            size: '1000mg',
-            purity: '≥99%',
-            price: 59,
-            bogoQty: 2,
-            image: 'images/products/nad-1000mg.jpg',
-            url: 'products/nad-1000mg.html',
-            inStock: true,
-            dualTested: false,
             get stock() {
                 const status = getStockStatus(this.sku);
                 return status ? status.stock : null;
@@ -454,6 +451,32 @@ const VX_PRODUCTS = {
             savings: 12,
             category: 'metabolic',
             inStock: true
+        },
+        {
+            id: 'set-four',
+            name: 'MOTS-c + KPV + GHK-Cu + 5-Amino 1MQ Bundle',
+            shortName: 'MOTS-c + KPV + GHK-Cu + 5-Amino 1MQ',
+            description: 'Four-vial research bundle',
+            clinicalNote: 'MOTS-c 10mg + KPV 10mg + GHK-Cu 50mg + 5-Amino 1MQ 50mg, four separate vials',
+            products: ['VX-MOTS-10B', 'VX-KPV-10', 'VX-GHK-50', 'VX-AMQ-50'],
+            regularPrice: 125,
+            stackPrice: 89,
+            discount: 28.8,
+            savings: 36,
+            category: 'combo'
+        },
+        {
+            id: 'mots-ghk',
+            name: 'MOTS-c + GHK-Cu Bundle',
+            shortName: 'MOTS-c + GHK-Cu',
+            description: 'Two-vial research bundle',
+            clinicalNote: 'MOTS-c 10mg + GHK-Cu 50mg, two separate vials',
+            products: ['VX-MOTS-10B', 'VX-GHK-50'],
+            regularPrice: 50,
+            stackPrice: 39,
+            discount: 22,
+            savings: 11,
+            category: 'combo'
         },
         {
             id: 'four-vial',
