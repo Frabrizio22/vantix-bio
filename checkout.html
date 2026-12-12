@@ -517,7 +517,7 @@ var currentPrices={
 };
 
 // 10-vial kits (10 vials of one compound). Display only: the server (create_order) sets the real price.
-var WS={'VX-W-RETA-20':[570,500,450],'VX-W-TIRZ-30':[500,440,400],'VX-W-TESA-10':[440,390,350],'VX-W-NAD-1000':[500,440,400],'VX-W-TB-10':[320,290,260],'VX-W-BPC-10':[255,230,210],'VX-W-MOTS-10':[270,240,240],'VX-W-MOTS-10B':[185,185,185],'VX-W-KPV-10':[250,250,250],'VX-W-GHK-50':[140,140,140],'VX-W-AMQ-50':[300,300,300]};
+var WS={'VX-W-RETA-20':[570,500,450],'VX-W-TIRZ-30':[500,440,400],'VX-W-TESA-10':[440,390,350],'VX-W-NAD-1000':[500,440,400],'VX-W-TB-10':[320,290,260],'VX-W-BPC-10':[255,230,210],'VX-W-MOTS-10':[270,240,240],'VX-W-MOTS-10B':[200,200,200],'VX-W-KPV-10':[265,265,265],'VX-W-GHK-50':[190,190,190],'VX-W-AMQ-50':[320,320,320]};
 // Pack pricing: 4 vials of the same SKU cost less than 4 singles. Display only: the server (create_order) sets the real price.
 var PACKS={'VX-MOTS-10B':{size:4,price:79},'VX-NAD-1000':{size:2,price:59,label:'Buy 1 Get 1 Free'}};
 function lineAmt(sku,price,qty){var p=PACKS[sku];if(p&&qty>=p.size){return Math.floor(qty/p.size)*p.price+(qty%p.size)*price;}return price*qty;}
