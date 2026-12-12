@@ -517,7 +517,7 @@ var currentPrices={
 };
 
 // 10-vial kits (10 vials of one compound). Display only: the server (create_order) sets the real price.
-var WS={'VX-W-RETA-20':[570,500,450],'VX-W-TIRZ-30':[500,440,400],'VX-W-TESA-10':[440,390,350],'VX-W-NAD-1000':[500,440,400],'VX-W-TB-10':[320,290,260],'VX-W-BPC-10':[255,230,210],'VX-W-MOTS-10':[270,240,240],'VX-W-MOTS-10B':[190,170,155],'VX-W-KPV-10':[300,265,240],'VX-W-GHK-50':[215,190,170],'VX-W-AMQ-50':[300,270,240]};
+var WS={'VX-W-RETA-20':[570,500,450],'VX-W-TIRZ-30':[500,440,400],'VX-W-TESA-10':[440,390,350],'VX-W-NAD-1000':[500,440,400],'VX-W-TB-10':[320,290,260],'VX-W-BPC-10':[255,230,210],'VX-W-MOTS-10':[270,240,240],'VX-W-MOTS-10B':[200,200,200],'VX-W-KPV-10':[265,265,265],'VX-W-GHK-50':[190,190,190],'VX-W-AMQ-50':[320,320,320]};
 // Pack pricing: 4 vials of the same SKU cost less than 4 singles. Display only: the server (create_order) sets the real price.
 var PACKS={'VX-MOTS-10B':{size:4,price:79},'VX-NAD-1000':{size:2,price:59,label:'Buy 1 Get 1 Free'}};
 function lineAmt(sku,price,qty){var p=PACKS[sku];if(p&&qty>=p.size){return Math.floor(qty/p.size)*p.price+(qty%p.size)*price;}return price*qty;}
@@ -533,8 +533,7 @@ var FIRST_ORDER_EXTRA=['BREEZY'];
 function vxFirstOrderOn(c){return !!c&&(KIT_CODES.indexOf(c)!==-1||FIRST_ORDER_EXTRA.indexOf(c)!==-1)&&!wsHas()&&!vxIsReturning();}
 function vxCodePct(c){return vxFirstOrderOn(c)?Math.max(FIRST_ORDER_PCT,vxPct(c)):vxPct(c);}
 function wsSubtotal(){var t=0;cart.forEach(function(i){if(WS[i.sku])t+=i.price*i.quantity;});return t;}
-function applyWholesale(){var n=wsKits();if(!n)return;var t=n>=5?2:n>=2?1:0;var card=selectedPayment==='credit';
-cart.forEach(function(i){if(WS[i.sku]){var p=WS[i.sku][t];i.price=card?Math.round(p*1.08):p;}});}
+function applyWholesale(){var n=wsKits();if(!n)return;var t=n>=5?2:n>=2?1:0;cart.forEach(function(i){if(WS[i.sku]){var p=WS[i.sku][t];i.price=p;}});}
 
 // Out of stock products - prevents checkout
 var outOfStock = [];
@@ -782,7 +781,7 @@ discountRow.style.display='flex';
 var zt=document.querySelector('#zelleOption .discount-tag');if(zt){if(!zt.dataset.o)zt.dataset.o=zt.textContent;zt.textContent=wsHas()?'✓ Zelle price for 10-vial kits (lowest price)':zt.dataset.o;}
 var wn=document.getElementById('wsNote');
 if(!wn){wn=document.createElement('div');wn.id='wsNote';wn.style.cssText='font-size:12px;color:#6b7280;margin:8px 0;line-height:1.5';document.getElementById('shippingMsg').parentNode.insertBefore(wn,document.getElementById('shippingMsg'));}
-wn.textContent=wsHas()?('10-vial kits ('+wsKits()+'): tier pricing applied. '+(kitCodeOk()?'Your affiliate code is applied to the kits. ':(promoCode?'The code '+promoCode+' cannot be used with 10-vial kits; only affiliate codes work. ':''))+(selectedPayment==='credit'?' The card price is 8% above the Zelle price.':' Pay by Zelle for the lower price plus an extra 5% off.')):'';
+wn.textContent=wsHas()?('10-vial kits ('+wsKits()+'): tier pricing applied. '+(kitCodeOk()?'Your affiliate code is applied to the kits. ':(promoCode?'The code '+promoCode+' cannot be used with 10-vial kits; only affiliate codes work. ':''))+(selectedPayment==='credit'?' Pay by Zelle for an extra 5% off.':'')):'';
 var msg=document.getElementById('shippingMsg');
 var net=subtotal-discount;
 if(shipping===0){
