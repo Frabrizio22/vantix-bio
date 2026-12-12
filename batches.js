@@ -69,6 +69,33 @@ const batches = {
         }
     ]
 },
+'VX-AMQ50-20261001-01': {
+    name: '5-Amino 1MQ 50mg',
+    purity: '99',
+    endotoxin: 'Pass',
+    endotoxinUnit: '',
+    endotoxinSpec: 'Microbials + Heavy Metals + Solvents',
+    puritySpec: '≥ 99% spec',
+    tested: 'October 12, 2026',
+    tests: [
+        {
+            title: 'Purity, Microbials, Heavy Metals &amp; Solvents',
+            taskId: '261008-786-NHS-2-5',
+            date: '12 Oct 2026',
+            status: 'Pass',
+            rows: [
+                { key: 'Purity', value: '99', unit: '%', large: true },
+                { key: 'Water Activity', value: '0.26 aw' },
+                { key: 'Microbials', value: 'Pass (E. coli, Salmonella, Aspergillus spp. not detected)' },
+                { key: 'Heavy Metals', value: 'Pass (As, Cd, Hg not detected; Pb 0.08 ppm; API lot)' },
+                { key: 'Residual Solvents', value: 'Pass (API lot)' },
+                { key: 'Lab', value: 'PH Solutions Lab (ISO/IEC 17025:2017)' }
+            ],
+            verifyUrl: 'https://www.phsolutionslab.com/c/eyJjIjoiMjYxMDA4LTc4Ni1OSFMtMi01IiwicCI6IlZhbnRpeCBCaW8iLCJsIjoiVlgtQU1RNTAtMjAyNjEwMDEtMDEifQ.9H8SYL08cfdF035CiqyMgJeGR2kEMYPL',
+            verifyKey: '261008-786-NHS-2-5'
+        }
+    ]
+},
 'VX-KPV10-20260924-01': {
     name: 'KPV 10mg',
     content: '10.76',
@@ -580,6 +607,7 @@ const currentBatch = {
   "tb-500": "NHS-TB510-20260921-01",
   "tesamorelin": "NHS-TSM10-20260921-01",
   "kpv": "VX-KPV10-20260924-01",
+  "5-amino-1mq": "VX-AMQ50-20261001-01",
   "ghk-cu": "NHS-GHK50-20260924-01",
   "mots-c": "VX-MOTS10-001",
   "mots-c-batch-2": "VX-MOTS10-002",
