@@ -148,10 +148,6 @@ const VX_PRODUCTS = {
             size: '50mg',
             purity: '≥99%',
             price: 25,
-            packs: [
-                { label: '1 vial', qty: 1, sku: 'VX-GHK-50', cartName: 'GHK-Cu 50mg', price: 25, was: 25 },
-                { label: '2 vials', qty: 2, sku: 'VX-GHK-50', cartName: 'GHK-Cu 50mg', price: 44, was: 50 }
-            ],
             image: 'images/products/ghk-cu-50mg.jpg',
             url: 'products/ghk-cu.html',
             inStock: true,
