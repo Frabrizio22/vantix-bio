@@ -967,6 +967,7 @@ var phoneDigits=phone.replace(/\D/g,'');
 if(phoneDigits.length<10){alert('Please enter a valid phone number (at least 10 digits)');return;}
 if(selectedPayment==='credit'&&!billingSameAsShipping&&(!cardholderName||!billingAddress||!billingCity||!billingState||!billingZip)){alert('Please fill in all billing information');return;}
 orderNumber=generateOrderNumber();
+try{window.vxLogCheckout&&window.vxLogCheckout('place_order',orderNumber);}catch(e){}
 var orderData={
 payment_method:selectedPayment==='zelle'?'zelle':'credit_card',
 order_number:orderNumber,
@@ -1093,6 +1094,29 @@ var el=document.getElementById('email');
 if(el){el.addEventListener('change',function(){clearTimeout(timer);timer=setTimeout(function(){send(false);},400);});el.addEventListener('blur',function(){send(false);});}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')send(true);});
 window.addEventListener('pagehide',function(){send(true);});
+})();
+
+// Checkout funnel log (anonymous): SKUs, quantities, total, code and source only. No email, name or address. Skipped with Global Privacy Control.
+(function(){
+var SB='https://mxhtxcpqgjmgwnurxguv.supabase.co',KEY='sb_publishable_S1BVqOpFWobGC2XiJV-E2w_BvJkkIkv',lastSig='';
+function sid(){try{var s=sessionStorage.getItem('vxCkSid');if(!s){s='s'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);sessionStorage.setItem('vxCkSid',s);}return s;}catch(e){return 's'+Math.random().toString(36).slice(2,14);}}
+function src(){try{var t=window.vxTouches&&window.vxTouches(),f=t&&(t.last||t.first);if(!f)return '';return [f.utm_source||f.referrer||f.in_app||'',f.utm_medium||''].filter(Boolean).join('/').slice(0,60);}catch(e){return '';}}
+window.vxLogCheckout=function(stage,orderNo){
+try{
+if(navigator.globalPrivacyControl)return;
+if(!cart||!cart.length)return;
+var items=cart.map(function(i){return {sku:i.sku,qty:i.quantity||1};});
+var sig=stage+'|'+JSON.stringify(items);
+if(stage!=='place_order'){if(sig===lastSig)return;lastSig=sig;}
+var total=0;try{total=getTotal();}catch(e){}
+var creator='';try{creator=(vxCreatorCode()||vxLinkCreator||'');}catch(e){}
+fetch(SB+'/rest/v1/rpc/log_checkout_event',{method:'POST',keepalive:true,headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},
+body:JSON.stringify({p_session:sid(),p_stage:stage,p_items:items,p_total:total,p_code:promoCode||null,p_creator:creator||null,p_source:src()||null,p_order_number:orderNo||null})}).catch(function(){});
+}catch(e){}
+};
+window.vxLogCheckout('checkout_view');
+var rc=window.renderCart;
+if(typeof rc==='function'){window.renderCart=function(){var r=rc.apply(this,arguments);clearTimeout(window.vxCkT);window.vxCkT=setTimeout(function(){window.vxLogCheckout('cart_change');},1500);return r;};}
 })();
 
 // Coming back from the card gateway without paying (cancelled or declined) lands here: record it so the funnel shows where card buyers drop.
