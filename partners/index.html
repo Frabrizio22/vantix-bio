@@ -290,7 +290,7 @@ const dayFmt = (s) => { if (!s) return ''; const d = /^\d{4}-\d{2}-\d{2}$/.test(
 const pctFmt = (p) => (Math.round(Number(p) * 1000) / 10) + '%';
 const rs = (i) => ' rise" style="--i:' + i;   // entrance stagger: class="card' + rs(2) + '"
 
-const S = { stage: 'boot', email: '', msg: '', err: '', busy: false, data: null, admin: false, creators: [], viewing: '' };
+const S = { stage: 'boot', email: '', msg: '', err: '', busy: false, data: null, admin: false, creators: [], viewing: '', reqs: [], reqFor: '', reqMethod: 'Zelle', reqHandle: '' };
 
 const HEX = '<svg viewBox="0 0 30 34" fill="none" stroke="#D9D2BF" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="M15 1.5l12.5 7.2v14.6L15 30.5 2.5 23.3V8.7z"/><path d="M15 1.5v10M2.5 8.7l8.8 5M27.5 8.7l-8.8 5" stroke-opacity=".7"/><circle cx="15" cy="15.5" r="2.2" fill="#D9D2BF" stroke="none"/></svg>';
 
@@ -340,7 +340,8 @@ function dashView() {
   const nowYm = new Date().toLocaleDateString('en-CA', { timeZone: TZ }).slice(0, 7);
   const open = months.find((m) => m.month === nowYm && m.status === 'open');
   const nextDue = months.filter((m) => m.status === 'due').sort((a, b) => a.month.localeCompare(b.month))[0];
-  const pill = (m) => m.status === 'paid' ? '<span class="pill green">Paid ' + esc(dayFmt(m.paid_on)) + '</span>' : m.status === 'due' ? '<span class="pill amber">Due by ' + esc(dayFmt(m.due_by)) + '</span>' : '<span class="pill gray">In progress</span>';
+  const reqOf = (mo) => (S.reqs || []).find((x) => x.period === mo);
+  const pill = (m) => m.status === 'paid' ? '<span class="pill green">Paid ' + esc(dayFmt(m.paid_on)) + '</span>' : m.status === 'due' ? (reqOf(m.month) ? '<span class="pill blue">Payout requested</span>' : '<span class="pill amber">Due by ' + esc(dayFmt(m.due_by)) + '</span>') : '<span class="pill gray">In progress</span>';
   const sc = d.store_credit || {}, bonus = Number(sc.bonus_pct == null ? 0.2 : sc.bonus_pct);
   const yr = nowYm.slice(0, 4);
   const yrNet = months.filter((m) => m.month.slice(0, 4) === yr).reduce((t, m) => t + Number(m.net || 0), 0);
@@ -366,13 +367,21 @@ function dashView() {
     (links.length ? '<section class="card' + rs(5) + '"><div class="eyebrow">Share</div><h2>' + (links.length > 1 ? 'Your links' : 'Your link') + '</h2><div class="sub" style="margin-top:8px">Share this in your bio, stories or posts. It applies your code automatically at checkout and tracks your orders. Your code also works if someone types it in.</div>' +
       links.map((l, i) => '<div class="lk">' + (links.length > 1 || l.label !== 'Your link' ? '<div class="eyebrow t">' + esc(l.label) + '</div>' : '') + '<div class="u num" id="lk' + i + '">' + esc(l.url) + '</div><button class="btn pri" data-act="copy" data-arg="' + i + '">Copy</button></div>').join('') +
       '<div class="note"><span class="eyebrow">Posting guidelines</span>Please make your affiliate disclosure clear and easy to see on every post, visible without tapping "more". Use the paid partnership label your platform provides, or write "I earn a commission", #ad or #paidpartner. Also include the research-use-only notice. Talk about Vantix Bio products only as research materials for laboratory use, in a factual, research-focused tone. Do not make medical or health claims, and do not describe dosing, results or how to use any product.</div></section>' : '') +
+    (!S.admin && (nextDue || (S.reqs || []).length) ? '<section class="card' + rs(6) + '"><div class="eyebrow">Payout</div><h2>Request your payout</h2>' +
+      (S.reqs || []).map((q) => '<div class="sub" style="margin-top:10px">' + esc(monthName(q.period)) + ': <b class="num">' + usd(q.amount) + '</b> requested via ' + esc(q.method) + ' to <b>' + esc(q.handle) + '</b>. We will pay it by the date shown for that month. <button class="btn link" data-act="reqcancel" data-arg="' + esc(q.period) + '">Cancel request</button></div>').join('') +
+      (S.reqFor ? '<div style="margin-top:14px"><div class="sub">Requesting ' + esc(monthName(S.reqFor)) + '. Tell us where to send it. Use the email or phone number tied to that account. Never send a bank or routing number.</div>' +
+        '<div class="row" style="gap:14px;flex-wrap:wrap;margin-top:12px"><label class="f" style="flex:0 0 190px">Pay me with<select id="reqMethod" style="border:1px solid var(--hair);border-radius:14px;padding:15px 16px;background:#fff;font:400 16px/1.3 var(--sans);letter-spacing:0;text-transform:none"><option' + (S.reqMethod === 'Zelle' ? ' selected' : '') + '>Zelle</option><option' + (S.reqMethod === 'PayPal' ? ' selected' : '') + '>PayPal</option><option' + (S.reqMethod === 'Apple Pay' ? ' selected' : '') + '>Apple Pay</option></select></label>' +
+        '<label class="f" style="flex:1;min-width:220px">Email or phone for it<input id="reqHandle" type="text" autocomplete="off" maxlength="120" value="' + esc(S.reqHandle) + '" placeholder="you@example.com or 555-123-4567"></label></div>' +
+        '<div class="row" style="margin-top:14px;gap:10px"><button class="btn pri" data-act="reqsend">Send request</button><button class="btn" data-act="reqclose">Close</button></div></div>'
+      : (nextDue && !(S.reqs || []).length ? '<div class="sub" style="margin-top:8px">Months that have closed can be paid out. Use <b>Request payout</b> next to a month below and tell us how you want to be paid. Paid by the 7th of the following month.</div>' : '')) +
+      (S.scope === 'req' && S.msg ? '<div class="msg ok" role="status">' + esc(S.msg) + '</div>' : '') + (S.scope === 'req' && S.err ? '<div class="msg err" role="alert">' + esc(S.err) + '</div>' : '') + '</section>' : '') +
     (sc.code || nextDue ? '<section class="card' + rs(6) + '"><div class="eyebrow">Store credit</div><h2>' + (sc.code ? 'Your store credit' : 'Take your payout as store credit') + '</h2>' +
       (sc.code ? '<div class="sub" style="margin-top:8px">Balance <b class="num">' + usd(sc.balance) + '</b>. Enter this code in the Store credit box at checkout on vantixbio.com. It works together with your own discount code and covers product dollars (not shipping).</div><div class="lk"><div class="u num">' + esc(sc.code) + '</div><button class="btn pri" data-act="copycode" data-arg="' + esc(sc.code) + '">Copy</button></div>' : '') +
       '<div class="sub" style="margin-top:8px">Instead of waiting for a payout, you can turn any closed month into store credit with a ' + Math.round(bonus * 100) + '% bonus (for example $20.00 becomes ' + usd(20 * (1 + bonus)) + '). Credit adds up on one code, never expires, and cannot be turned back into cash. Use the button next to a month below.</div>' +
-      (S.msg ? '<div class="msg ok" role="status">' + esc(S.msg) + '</div>' : '') + (S.err ? '<div class="msg err" role="alert">' + esc(S.err) + '</div>' : '') + '</section>' : '') +
+      (S.scope !== 'req' && S.msg ? '<div class="msg ok" role="status">' + esc(S.msg) + '</div>' : '') + (S.scope !== 'req' && S.err ? '<div class="msg err" role="alert">' + esc(S.err) + '</div>' : '') + '</section>' : '') +
     '<section class="card' + rs(6) + '"><div class="sechead"><div class="eyebrow">Statements</div><h2>Monthly payouts</h2></div>' + (months.length ?
       tbl('<th>Month</th><th class="r">Commission earned</th><th class="r">Refunds and chargebacks</th><th class="r">Net</th><th class="r">Paid</th><th>Status</th>',
-        months.map((m) => '<tr><td data-l="Month">' + esc(monthName(m.month)) + '</td><td class="r num" data-l="Commission earned">' + usd(m.earned) + '</td><td class="r num" data-l="Refunds and chargebacks">' + (Number(m.deducted) ? '−' + usd(m.deducted) : '—') + '</td><td class="r num" data-l="Net"><b>' + usd(m.net) + '</b></td><td class="r num" data-l="Paid">' + (m.paid == null ? '—' : usd(m.paid)) + '</td><td data-l="Status">' + pill(m) + (m.status === 'due' && !S.admin && Number(m.net) > 0 ? ' <button class="btn sm" data-act="credit" data-arg="' + esc(m.month) + '">Take as store credit &rarr; ' + usd(Number(m.net) * (1 + bonus)) + '</button>' : '') + (m.status === 'paid' && m.method === 'Store credit' ? ' <span class="pill blue">Store credit</span>' : '') + '</td></tr>').join(''))
+        months.map((m) => '<tr><td data-l="Month">' + esc(monthName(m.month)) + '</td><td class="r num" data-l="Commission earned">' + usd(m.earned) + '</td><td class="r num" data-l="Refunds and chargebacks">' + (Number(m.deducted) ? '−' + usd(m.deducted) : '—') + '</td><td class="r num" data-l="Net"><b>' + usd(m.net) + '</b></td><td class="r num" data-l="Paid">' + (m.paid == null ? '—' : usd(m.paid)) + '</td><td data-l="Status">' + pill(m) + (m.status === 'due' && !S.admin && Number(m.net) > 0 && !reqOf(m.month) ? ' <button class="btn sm pri" data-act="reqopen" data-arg="' + esc(m.month) + '">Request payout</button>' : '') + (m.status === 'due' && !S.admin && Number(m.net) > 0 ? ' <button class="btn sm" data-act="credit" data-arg="' + esc(m.month) + '">Take as store credit &rarr; ' + usd(Number(m.net) * (1 + bonus)) + '</button>' : '') + (m.status === 'paid' && m.method === 'Store credit' ? ' <span class="pill blue">Store credit</span>' : '') + '</td></tr>').join(''))
       : empty('No commission yet. Orders that use your code will appear here once they ship.')) + '</section>' +
     '<section class="card' + rs(7) + '"><div class="sechead"><div class="eyebrow">Activity</div><h2>Orders with your code</h2></div>' + (orders.length ?
       tbl('<th>Order</th><th>Date</th><th>Code</th><th class="r">Product total after discounts</th><th class="r">Commission</th><th>Status</th>',
@@ -426,7 +435,9 @@ async function loadData() {
     S.err = /not_a_creator/.test(r.error.message) ? 'This email is not set up for the partner portal. Email support@vantixbio.com and we will sort it out.' : 'Could not load your portal. Please try again in a moment.';
     return render();
   }
-  S.data = r.data; S.stage = 'dash'; S.err = ''; S.msg = ''; render();
+  S.data = r.data; S.stage = 'dash'; S.err = ''; S.msg = '';
+  const q = await sb.rpc('creator_my_payout_requests'); S.reqs = (!q.error && Array.isArray(q.data)) ? q.data : [];
+  render();
 }
 
 async function start() {
@@ -462,7 +473,29 @@ app.addEventListener('click', async (e) => {
     setTimeout(() => { b.textContent = 'Copy'; b.classList.remove('done'); }, 1800);
   }
   if (b.dataset.act === 'copycode') { try { await navigator.clipboard.writeText(b.dataset.arg); b.textContent = 'Copied'; } catch (err) {} setTimeout(() => { b.textContent = 'Copy'; }, 1800); }
+  if (b.dataset.act === 'reqopen') { S.scope = 'req'; S.reqFor = b.dataset.arg; S.err = ''; S.msg = ''; const ex = (S.reqs || []).find((x) => x.period === S.reqFor); if (ex) { S.reqMethod = ex.method; S.reqHandle = ex.handle; } render(); return; }
+  if (b.dataset.act === 'reqclose') { S.scope = 'req'; S.reqFor = ''; S.err = ''; render(); return; }
+  if (b.dataset.act === 'reqsend' && !S.busy) {
+    S.scope = 'req'; const h = String(S.reqHandle || '').trim();
+    if (h.length < 5) { S.err = 'Enter the email or phone number to send it to.'; return render(); }
+    if (/^\d{9,}$/.test(h.replace(/[\s-]/g, '')) && !/^\+?1?\d{10}$/.test(h.replace(/[\s().-]/g, ''))) { S.err = 'That looks like a bank number. Please use an email or phone number instead.'; return render(); }
+    S.busy = true; b.disabled = true; S.err = ''; S.msg = '';
+    const r = await sb.rpc('creator_request_payout', { p_period: S.reqFor, p_method: S.reqMethod, p_handle: h });
+    S.busy = false;
+    if (r.error) { S.err = /month_not_due/.test(r.error.message) ? 'That month is not ready for payout yet.' : /bad_handle/.test(r.error.message) ? 'Check the email or phone number and try again.' : 'Could not send the request. Please refresh and try again, or email support@vantixbio.com.'; return render(); }
+    const per = S.reqFor; S.reqFor = ''; S.reqHandle = '';
+    await loadData(); S.msg = 'Request sent for ' + monthName(per) + '. We will pay it via ' + r.data.method + ' by the 7th.'; render(); return;
+  }
+  if (b.dataset.act === 'reqcancel' && !S.busy) {
+    S.scope = 'req';
+    S.busy = true; b.disabled = true; S.err = ''; S.msg = '';
+    const r = await sb.rpc('creator_cancel_payout_request', { p_period: b.dataset.arg });
+    S.busy = false;
+    if (r.error) { S.err = 'Could not cancel. Please refresh and try again.'; return render(); }
+    await loadData(); S.msg = 'Request cancelled.'; render(); return;
+  }
   if (b.dataset.act === 'credit' && !S.busy) {
+    S.scope = 'credit';
     const m = (S.data.months || []).find((x) => x.month === b.dataset.arg); if (!m) return;
     const bp = Number((S.data.store_credit || {}).bonus_pct == null ? 0.2 : S.data.store_credit.bonus_pct);
     if (!confirm('Turn your ' + monthName(m.month) + ' payout of ' + usd(m.net) + ' into ' + usd(Number(m.net) * (1 + bp)) + ' of store credit? This cannot be changed back to cash.')) return;
@@ -474,6 +507,8 @@ app.addEventListener('click', async (e) => {
   }
   if (b.dataset.act === 'back') { S.stage = 'email'; S.err = ''; S.msg = ''; render(); }
 });
+app.addEventListener('input', (e) => { if (e.target.id === 'reqHandle') S.reqHandle = e.target.value; });
+app.addEventListener('change', (e) => { if (e.target.id === 'reqMethod') S.reqMethod = e.target.value; });
 app.addEventListener('change', async (e) => {
   if (e.target.id !== 'viewAs') return;
   S.viewing = e.target.value; S.data = null; render();
