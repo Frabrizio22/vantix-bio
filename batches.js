@@ -59,13 +59,15 @@ const batches = {
             rows: [
                 { key: 'Purity', value: '99', unit: '%', large: true },
                 { key: 'Water Activity', value: '0.43 aw' },
-                { key: 'Microbials', value: 'Pass (E. coli, Salmonella, Aspergillus spp. not detected)' },
+                { key: 'Microbials', value: 'Pass (E. coli, Salmonella, A. flavus, A. fumigatus, A. niger, A. terreus not detected)' },
                 { key: 'Heavy Metals', value: 'Pass (As, Cd, Pb, Hg not detected; API lot)' },
-                { key: 'Residual Solvents', value: 'Pass (API lot)' },
+                { key: 'Residual Solvents', value: 'Pass (21 analytes, all not detected; API lot)' },
                 { key: 'Lab', value: 'PH Solutions Lab (ISO/IEC 17025:2017)' }
             ],
             verifyUrl: 'https://www.phsolutionslab.com/c/eyJjIjoiMjYwOTMwLTc4Ni1OSFMtMTAiLCJwIjoiVmFudGl4IEJpbyIsImwiOiJOSFMtR0hLNTAtMjAyNjA5MjQtMDEifQ.3k-vdrFOmTYO3YBO8icp-bXt5c4tHwZs',
-            verifyKey: '260930-786-NHS-10'
+            verifyKey: '260930-786-NHS-10',
+            downloadUrl: '/coa/NHS-GHK50-20260924-01.pdf',
+            imageUrl: '/coa/NHS-GHK50-20260924-01-full.jpg'
         }
     ]
 },
@@ -164,28 +166,29 @@ const batches = {
 },
 'NHS-GLR20-20260827-01': {
     name: 'VX-3 RT 20mg',
-    content: '19.8786',
+    content: '21.39',
     contentUnit: 'mg/vial',
     purity: '99',
     endotoxin: 'Pass',
     endotoxinUnit: '',
     endotoxinSpec: 'Microbials + Heavy Metals + Solvents',
-    contentSpec: 'Label: 20 mg',
+    contentSpec: '90–110% of 20 mg label',
     puritySpec: '≥ 99% spec',
-    tested: 'September 28, 2026',
+    tested: 'September 12, 2026',
     tests: [
         {
             title: 'Purity, Content, Microbials, Heavy Metals &amp; Solvents',
             taskId: '260901-899-NHS-5',
-            date: '28 Sep 2026',
+            date: '12 Sep 2026',
             status: 'Pass',
             rows: [
-                { key: 'Content', value: '19.8786', unit: 'mg/vial', large: true },
+                { key: 'Content', value: '21.39', unit: 'mg/vial', large: true },
                 { key: 'Purity', value: '99', unit: '%', large: true },
-                { key: 'Water Activity', value: '0.1174 aw' },
-                { key: 'Microbials', value: 'Pass (E. coli, Salmonella, Aspergillus spp. not detected)' },
-                { key: 'Heavy Metals', value: 'Pass' },
-                { key: 'Residual Solvents', value: 'Pass' },
+                { key: 'Net Peptide Content', value: '107.0% of 20 mg label claim (9.30% w/w)' },
+                { key: 'Water Activity', value: '0.12 aw' },
+                { key: 'Microbials', value: 'Pass (E. coli, Salmonella, A. flavus, A. fumigatus, A. niger, A. terreus not detected)' },
+                { key: 'Heavy Metals', value: 'Pass (As, Cd, Hg not detected; Pb 0.07 ppm; API lot)' },
+                { key: 'Residual Solvents', value: 'Pass (21 analytes, 17 not detected; API lot)' },
                 { key: 'Lab', value: 'PH Solutions Lab (ISO/IEC 17025:2017)' }
             ],
             verifyUrl: 'https://www.phsolutionslab.com/c/eyJjIjoiMjYwOTAxLTg5OS1OSFMtNSIsInAiOiJWYW50aXggQmlvIiwibCI6IlZCSS1HTFIyMC0yMDI2MDgyNy0wMSJ9.ZcMcs9L6qQXD9zC7QZPfOMdNtBVibDkH',
@@ -206,21 +209,21 @@ const batches = {
     endotoxin: 'Pass',
     endotoxinUnit: '',
     endotoxinSpec: 'Microbials + Heavy Metals + Solvents',
-    contentSpec: 'Label: 30 mg',
+    contentSpec: '90–110% of 30 mg label',
     puritySpec: '≥ 99% spec',
-    tested: 'October 8, 2026',
+    tested: 'September 17, 2026',
     tests: [
         {
             title: 'Purity, Content, Microbials, Heavy Metals &amp; Solvents',
             taskId: '260908-899-NHS-8',
-            date: '8 Oct 2026',
+            date: '17 Sep 2026',
             status: 'Pass',
             rows: [
                 { key: 'Content', value: '32.89', unit: 'mg/vial', large: true },
                 { key: 'Purity', value: '99', unit: '%', large: true },
-                { key: 'Net Peptide Content', value: '29.82% w/w (298.2 mg/g)' },
+                { key: 'Net Peptide Content', value: '109.6% of 30 mg label claim (29.82% w/w)' },
                 { key: 'Water Activity', value: '0.11 aw' },
-                { key: 'Microbials', value: 'Pass (E. coli, Salmonella, Aspergillus spp. not detected)' },
+                { key: 'Microbials', value: 'Pass (E. coli, Salmonella, A. flavus, A. fumigatus, A. niger, A. terreus not detected)' },
                 { key: 'Heavy Metals', value: 'Pass (As, Cd, Pb, Hg not detected; API lot)' },
                 { key: 'Residual Solvents', value: 'Pass (21 analytes; API lot)' },
                 { key: 'Lab', value: 'PH Solutions Lab (ISO/IEC 17025:2017)' }
