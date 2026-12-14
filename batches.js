@@ -106,7 +106,7 @@ const batches = {
     endotoxin: 'Pass',
     endotoxinUnit: '',
     endotoxinSpec: 'Microbials + Heavy Metals + Solvents',
-    contentSpec: 'Label: 10 mg',
+    contentSpec: '90–110% of 10 mg label',
     puritySpec: '≥ 99% spec',
     tested: 'October 12, 2026',
     tests: [
@@ -118,10 +118,11 @@ const batches = {
             rows: [
                 { key: 'Content', value: '10.76', unit: 'mg/vial', large: true },
                 { key: 'Purity', value: '99', unit: '%', large: true },
+                { key: 'Net Peptide Content', value: '107.6% of 10 mg label claim (13.80% w/w)' },
                 { key: 'Water Activity', value: '0.39 aw' },
-                { key: 'Microbials', value: 'Pass (E. coli, Salmonella, Aspergillus spp. not detected)' },
-                { key: 'Heavy Metals', value: 'Pass (As, Cd, Pb, Hg not detected; API lot)' },
-                { key: 'Residual Solvents', value: 'Pass (API lot)' },
+                { key: 'Microbials', value: 'Pass (E. coli, Salmonella, A. flavus, A. fumigatus, A. niger, A. terreus not detected)' },
+                { key: 'Heavy Metals', value: 'Pass (As, Cd, Hg not detected; Pb below LOQ; highest of the API lots)' },
+                { key: 'Residual Solvents', value: 'Pass (21 analytes, 17 not detected; highest of the API lots)' },
                 { key: 'Lab', value: 'PH Solutions Lab (ISO/IEC 17025:2017)' }
             ],
             verifyUrl: 'https://www.phsolutionslab.com/c/eyJjIjoiMjYwOTMwLTc4Ni1OSFMtNCIsInAiOiJWYW50aXggQmlvIiwibCI6IlZYLUtQVjEwLTIwMjYwOTI0LTAxIn0.-IM-fUR-94xRADHCAG5Y1khDpBTy4zqY',
