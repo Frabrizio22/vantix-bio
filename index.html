@@ -673,6 +673,16 @@ body.vx-lb-open{overflow:hidden}
 .hp .hp-pf b{font-weight:500;font-size:26px;letter-spacing:-.03em}
 .hp .hp-pf small{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--hp-mute);margin-left:6px}
 .hp .hp-note{font-size:14px;line-height:1.55;color:var(--hp-ink)}
+.hp .hp-tabs{display:none}
+.hp .hp-rh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid #E6E0CC;background:#F1EDDD;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--hp-mute)}
+.hp .hp-rh b{color:var(--hp-navy);font-weight:600}
+.hp .hp-rh i{font-style:normal;color:#4A8568;font-weight:600;white-space:nowrap}
+.hp .hp-nw{white-space:nowrap}
+.hp .hp-facts{margin:4px 0 0;padding:0;list-style:none;border-top:1px solid #D9D2BF}
+.hp .hp-facts li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid #D9D2BF;font-size:14px;line-height:1.4;color:var(--hp-ink)}
+.hp .hp-facts li span{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--hp-mute);white-space:nowrap}
+.hp .hp-facts li b{font-weight:600;color:var(--hp-navy);text-align:right}
+.hp .hp-rep img{max-width:500px}
 .hp .hp-std{padding:36px 0;border-top:1px solid #D8D6CF}
 .hp .hp-std .hp-wrap{display:flex;flex-direction:column;gap:16px}
 .hp .hp-std .hp-sub{font-size:16px;line-height:1.5;color:var(--hp-ink)}
@@ -787,16 +797,22 @@ body.vx-lb-open{overflow:hidden}
   <div class="hp-eyebrow">Certificate of analysis &middot; COA</div>
   <h2 class="hp-h2">The data behind a batch.</h2>
   <div class="hp-sheet">
+   <div class="hp-rh"><b>COA 260901-899-NHS-5</b><i>&#10003; Conforms &middot; 6 of 6</i></div>
    <div class="hp-tabs" role="tablist" aria-label="Batch record view">
     <button type="button" role="tab" id="hpTabReport" aria-selected="true" aria-controls="hpPanelReport">Original report</button>
    </div>
    <div class="hp-panels">
    <div id="hpPanelReport" role="tabpanel" aria-labelledby="hpTabReport">
-    <div class="hp-rep"><a href="coa/NHS-GLR20-20260827-01-page1.jpg" target="_blank" rel="noopener"><img src="coa/NHS-GLR20-20260827-01-page1.jpg" alt="pH Solutions Lab certificate of analysis 260901-899-NHS-5 for retatrutide 20 mg, lot VBI-GLR20-20260827-01: 99% purity by HPLC, 21.39 mg net peptide content per vial, 6 of 6 tests passed" width="1700" height="2200" loading="lazy" decoding="async"></a><span class="hp-hint">Tap to enlarge</span></div>
+    <div class="hp-rep"><a href="coa/NHS-GLR20-20260827-01-page1.jpg" target="_blank" rel="noopener"><img src="coa/NHS-GLR20-20260827-01-page1.jpg" alt="pH Solutions Lab certificate of analysis 260901-899-NHS-5 for retatrutide 20 mg, lot VBI-GLR20-20260827-01: 99% purity by HPLC, 21.39 mg net peptide content per vial, 6 of 6 tests passed" width="1700" height="2200" loading="lazy" decoding="async"></a><span class="hp-hint">Click to enlarge</span></div>
    </div>
    </div>
   </div>
-  <p class="hp-note"><span id="hpNoteTxt">The lab&rsquo;s certificate for retatrutide lot VBI-GLR20-20260827-01, issued by pH Solutions Lab (ISO/IEC 17025 accredited). Elemental impurities and residual solvents were tested on the API lot.</span> <a id="hpNoteLink" href="https://www.phsolutionslab.com/c/eyJjIjoiMjYwOTAxLTg5OS1OSFMtNSIsInAiOiJWYW50aXggQmlvIiwibCI6IlZCSS1HTFIyMC0yMDI2MDgyNy0wMSJ9.ZcMcs9L6qQXD9zC7QZPfOMdNtBVibDkH" target="_blank" rel="noopener" style="color:inherit;font-weight:600;text-decoration:underline">Confirm this report on the lab&rsquo;s site &#8599;</a></p>
+  <p class="hp-note"><span id="hpNoteTxt">The lab&rsquo;s certificate for retatrutide lot <span class="hp-nw">VBI-GLR20-20260827-01</span>, issued by pH Solutions Lab (ISO/IEC 17025 accredited). Elemental impurities and residual solvents were tested on the API lot.</span> <a id="hpNoteLink" class="hp-nw" href="https://www.phsolutionslab.com/c/eyJjIjoiMjYwOTAxLTg5OS1OSFMtNSIsInAiOiJWYW50aXggQmlvIiwibCI6IlZCSS1HTFIyMC0yMDI2MDgyNy0wMSJ9.ZcMcs9L6qQXD9zC7QZPfOMdNtBVibDkH" target="_blank" rel="noopener" style="color:inherit;font-weight:600;text-decoration:underline">Confirm on the lab&rsquo;s site &#8599;</a></p>
+  <ul class="hp-facts" aria-label="Certificate summary">
+   <li><span>Purity</span><b>99% by HPLC</b></li>
+   <li><span>Net peptide content</span><b>21.39 mg &middot; 107.0% of label</b></li>
+   <li><span>Tests passed</span><b>6 of 6</b></li>
+  </ul>
  </div>
 </section>
 
@@ -819,7 +835,7 @@ body.vx-lb-open{overflow:hidden}
 <script>
 (function(){
  var tabs=[
-  {t:'hpTabReport',p:'hpPanelReport',note:document.getElementById('hpNoteTxt')?document.getElementById('hpNoteTxt').textContent:'',href:'https://www.phsolutionslab.com/c/eyJjIjoiMjYwOTAxLTg5OS1OSFMtNSIsInAiOiJWYW50aXggQmlvIiwibCI6IlZCSS1HTFIyMC0yMDI2MDgyNy0wMSJ9.ZcMcs9L6qQXD9zC7QZPfOMdNtBVibDkH',link:'Confirm this report on the lab\u2019s site \u2197'}
+  {t:'hpTabReport',p:'hpPanelReport',note:document.getElementById('hpNoteTxt')?document.getElementById('hpNoteTxt').textContent:'',href:'https://www.phsolutionslab.com/c/eyJjIjoiMjYwOTAxLTg5OS1OSFMtNSIsInAiOiJWYW50aXggQmlvIiwibCI6IlZCSS1HTFIyMC0yMDI2MDgyNy0wMSJ9.ZcMcs9L6qQXD9zC7QZPfOMdNtBVibDkH',link:'Confirm on the lab\u2019s site \u2197'}
  ];
  var nt=document.getElementById('hpNoteTxt'),nl=document.getElementById('hpNoteLink');
  tabs.forEach(function(x){x.tb=document.getElementById(x.t);x.pn=document.getElementById(x.p)});
