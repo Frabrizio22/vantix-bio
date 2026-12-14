@@ -88,13 +88,15 @@ const batches = {
             rows: [
                 { key: 'Purity', value: '99', unit: '%', large: true },
                 { key: 'Water Activity', value: '0.26 aw' },
-                { key: 'Microbials', value: 'Pass (E. coli, Salmonella, Aspergillus spp. not detected)' },
+                { key: 'Microbials', value: 'Pass (E. coli, Salmonella, A. flavus, A. fumigatus, A. niger, A. terreus not detected)' },
                 { key: 'Heavy Metals', value: 'Pass (As, Cd, Hg not detected; Pb 0.08 ppm; API lot)' },
-                { key: 'Residual Solvents', value: 'Pass (API lot)' },
+                { key: 'Residual Solvents', value: 'Pass (21 analytes, all not detected; API lot)' },
                 { key: 'Lab', value: 'PH Solutions Lab (ISO/IEC 17025:2017)' }
             ],
             verifyUrl: 'https://www.phsolutionslab.com/c/eyJjIjoiMjYxMDA4LTc4Ni1OSFMtMi01IiwicCI6IlZhbnRpeCBCaW8iLCJsIjoiVlgtQU1RNTAtMjAyNjEwMDEtMDEifQ.9H8SYL08cfdF035CiqyMgJeGR2kEMYPL',
-            verifyKey: '261008-786-NHS-2-5'
+            verifyKey: '261008-786-NHS-2-5',
+            downloadUrl: '/coa/VX-AMQ50-20261001-01.pdf',
+            imageUrl: '/coa/VX-AMQ50-20261001-01-full.jpg'
         }
     ]
 },
