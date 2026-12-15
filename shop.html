@@ -302,7 +302,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 </footer>
 
-<script src="shop_products_data.js?v=1797000001"></script>
+<script src="shop_products_data.js?v=1797351465"></script>
 <script>
 // Map product categories to filter buttons
 const categoryMap = {
@@ -317,7 +317,7 @@ const categoryMap = {
 };
 
 function renderProducts(filter='all'){
-  const allProducts = VX_PRODUCTS.phase1;
+  const allProducts = VX_PRODUCTS.phase1.filter(p => !p.hidden);
   let filtered = filter === 'all' ? allProducts : allProducts.filter(p => p.category === filter || categoryMap[p.category] === filter);
   // Sort: In-stock peptides → supplies → Out-of-stock
   filtered = [...filtered].sort((a, b) => {

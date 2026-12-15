@@ -356,6 +356,7 @@ const VX_PRODUCTS = {
         },
         {
             sku: 'VX-MOTS-10',
+            hidden: true,   // old MOTS-c batch 001: hidden from the shop for now (page + COA stay up for shipped vials)
             name: 'MOTS-c 10mg', 
             cartName: 'MOTS-C 10mg',
             shortName: 'MOTS-c',
