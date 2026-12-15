@@ -469,7 +469,7 @@ function addFourToCart() {
 }
 function addMitoToCart() {
   var cart = JSON.parse(localStorage.getItem('vantixCart') || '[]');
-  [['VX-NAD-1000','NAD+ 1000mg',59],['VX-MOTS-10B','MOTS-c 10mg Batch 002',25]].forEach(function(p){
+  [['VX-NAD-1000','NAD+ 1000mg',59],['VX-MOTS-10B','MOTS-c 10mg',25]].forEach(function(p){
     var e = cart.find(function(i){ return i.sku === p[0]; });
     if (e) { e.quantity = (e.quantity||0) + 1; } else { cart.push({sku:p[0], name:p[1], price:p[2], quantity:1}); }
   });
