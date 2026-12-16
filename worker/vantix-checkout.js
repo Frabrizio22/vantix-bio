@@ -168,10 +168,10 @@ async function handleOrder(body, method, request, env, ctx, cors) {
     cust_lname: nameParts.slice(1).join(' ') || nameParts[0] || v.name,
     cust_email: v.email,
     cust_phone: v.phone.replace(/\D/g, '').slice(-10),
-    bill_addr: v.address,
-    bill_addr_city: v.city,
-    bill_addr_state: v.state,
-    bill_addr_zip: v.zip,
+    bill_addr: (v.bill || v).address,
+    bill_addr_city: (v.bill || v).city,
+    bill_addr_state: (v.bill || v).state,
+    bill_addr_zip: (v.bill || v).zip,
     bill_addr_country: 'US',
     xtl_order_id: o.order_number,
     cart_name: 'Hosted-Page',
@@ -232,7 +232,10 @@ function validateOrder(b) {
     items.push({ sku: SKU_ALIASES[sku] || sku, qty });
   }
   const code = s(b.discount_code, 40).toUpperCase() || null;
-  return { orderNumber, name, email, phone, address, city, state, zip, items, code, referral: s(b.referral_source, 80) || null, creator: s(b.creator_code, 20).toUpperCase() || null, scCode: /^CR-[A-Z0-9]{10}$/.test(s(b.store_credit_code, 20).toUpperCase()) ? s(b.store_credit_code, 20).toUpperCase() : null, ga: cleanGa(b.ga), touch: cleanTouch(b.first_touch), fb: cleanFb(b.fb) };
+  // Billing address for the card gateway (optional; falls back to the shipping address)
+  const bAddr = s(b.billing_address, 200), bCity = s(b.billing_city, 80), bState = s(b.billing_state, 40), bZip = s(b.billing_zip, 20);
+  const bill = (bAddr && bCity && bState && bZip) ? { address: bAddr, city: bCity, state: bState, zip: bZip } : { address, city, state, zip };
+  return { orderNumber, name, email, phone, address, city, state, zip, bill, items, code, referral: s(b.referral_source, 80) || null, creator: s(b.creator_code, 20).toUpperCase() || null, scCode: /^CR-[A-Z0-9]{10}$/.test(s(b.store_credit_code, 20).toUpperCase()) ? s(b.store_credit_code, 20).toUpperCase() : null, ga: cleanGa(b.ga), touch: cleanTouch(b.first_touch), fb: cleanFb(b.fb) };
 }
 
 // GA4: accept only values shaped like real GA ids (client_id "1234567890.1234567890", session_id = 10-digit unix time).
