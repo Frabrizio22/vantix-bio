@@ -298,12 +298,13 @@ Continue Shopping
 </div>
 <p style="font-size:13px;color:#6b7280;line-height:1.5;margin-top:14px;text-wrap:balance">Need a different payment method? Email <a href="mailto:support@vantixbio.com?subject=Payment%20method" style="color:var(--accent)">support@vantixbio.com</a> before you order and we will help.</p>
 <div id="cardholderFields" style="display:none;margin-top:24px;padding:24px;background:#f8fbff;border:1px solid #e5e7eb;border-radius:10px">
-<h3 style="font-family:'Fraunces',serif;font-size:20px;font-weight:400;margin-bottom:16px;color:var(--navy)">Billing Information</h3>
+<h3 style="font-family:'Fraunces',serif;font-size:20px;font-weight:400;margin-bottom:8px;color:var(--navy)">Billing Information</h3>
+<p style="font-size:13px;color:#6b7280;line-height:1.5;margin:0 0 12px">Use the name and address your card statement is mailed to.</p>
 <label style="display:flex;align-items:center;gap:12px;font-size:15px;font-weight:500;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;margin-bottom:20px;padding:8px 0">
-<input type="checkbox" id="billingSameAsShipping" checked onchange="toggleBillingAddress()" style="width:22px;height:22px;min-width:22px;cursor:pointer;margin:0;accent-color:#3973B0;flex-shrink:0">
+<input type="checkbox" id="billingSameAsShipping" onchange="toggleBillingAddress()" style="width:22px;height:22px;min-width:22px;cursor:pointer;margin:0;accent-color:#3973B0;flex-shrink:0">
 <span style="flex:1">Same as shipping</span>
 </label>
-<div id="billingFields" style="display:none">
+<div id="billingFields">
 <div class="form-group">
 <label>Cardholder Name *</label>
 <input type="text" id="cardholderName">
@@ -822,35 +823,48 @@ try{window.vxTrack&&window.vxTrack('apply_promo',{promo_code:code,valid:true});}
 document.getElementById('promoInput').addEventListener('input',function(){var b=document.getElementById('promoBtn');b.textContent=(promoCode&&this.value.toUpperCase().trim()===promoCode)?'Remove':'Apply';if(!(promoCode&&this.value.toUpperCase().trim()===promoCode))b.classList.remove('applied');else b.classList.add('applied');});
 document.getElementById('promoInput').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();applyPromo();}});
 
+var billingIds=['cardholderName','billingAddress','billingCity','billingState','billingZip'];
+var billingDirty={};
+function fillBilling(){
+var pairs=[['cardholderName','name'],['billingAddress','address'],['billingCity','city'],['billingState','state'],['billingZip','zip']];
+pairs.forEach(function(p){
+var t=document.getElementById(p[0]),f=document.getElementById(p[1]);
+if(t&&f&&!billingDirty[p[0]]&&f.value)t.value=f.value;
+});
+}
+function setBillingRequired(on){
+billingIds.forEach(function(id){
+var el=document.getElementById(id);
+if(!el)return;
+if(on)el.setAttribute('required','required');else el.removeAttribute('required');
+});
+}
 function toggleBillingAddress(){
 var checkbox=document.getElementById('billingSameAsShipping');
 var billingFields=document.getElementById('billingFields');
 if(checkbox.checked){
 billingFields.style.display='none';
-document.getElementById('cardholderName').removeAttribute('required');
-document.getElementById('billingAddress').removeAttribute('required');
-document.getElementById('billingCity').removeAttribute('required');
-document.getElementById('billingState').removeAttribute('required');
-document.getElementById('billingZip').removeAttribute('required');
+setBillingRequired(false);
 }else{
 billingFields.style.display='block';
-var name=document.getElementById('name').value;
-if(name)document.getElementById('cardholderName').value=name;
-var address=document.getElementById('address').value;
-if(address)document.getElementById('billingAddress').value=address;
-var city=document.getElementById('city').value;
-if(city)document.getElementById('billingCity').value=city;
-var state=document.getElementById('state').value;
-if(state)document.getElementById('billingState').value=state;
-var zip=document.getElementById('zip').value;
-if(zip)document.getElementById('billingZip').value=zip;
-document.getElementById('cardholderName').setAttribute('required','required');
-document.getElementById('billingAddress').setAttribute('required','required');
-document.getElementById('billingCity').setAttribute('required','required');
-document.getElementById('billingState').setAttribute('required','required');
-document.getElementById('billingZip').setAttribute('required','required');
+fillBilling();
+setBillingRequired(selectedPayment==='credit');
 }
 }
+billingIds.forEach(function(id){
+var el=document.getElementById(id);
+if(!el)return;
+function mark(){billingDirty[id]=true;}
+el.addEventListener('input',mark);
+el.addEventListener('change',mark);
+});
+['name','address','city','state','zip'].forEach(function(id){
+var el=document.getElementById(id);
+if(!el)return;
+function mirror(){if(!document.getElementById('billingSameAsShipping').checked)fillBilling();}
+el.addEventListener('input',mirror);
+el.addEventListener('change',mirror);
+});
 
 document.getElementById('name').addEventListener('input',function(){
 var checkbox=document.getElementById('sameAsName');
@@ -868,11 +882,11 @@ var cardholderFields=document.getElementById('cardholderFields');
 if(method==='zelle'){
 document.getElementById('zelleOption').classList.add('selected');
 cardholderFields.style.display='none';
-document.getElementById('cardholderName').removeAttribute('required');
+setBillingRequired(false);
 }else{
 document.getElementById('creditOption').classList.add('selected');
 cardholderFields.style.display='block';
-document.getElementById('cardholderName').setAttribute('required','required');
+toggleBillingAddress();
 }
 if(wsHas()){renderCart();}else{updateSummary();}
 }
