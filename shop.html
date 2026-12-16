@@ -302,7 +302,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 </footer>
 
-<script src="shop_products_data.js?v=1797351606"></script>
+<script src="shop_products_data.js?v=1797449323"></script>
 <script>
 // Map product categories to filter buttons
 const categoryMap = {
@@ -351,7 +351,7 @@ function renderProducts(filter='all'){
       <div class="product-price">${p.bogoQty ? `<span class="bogo-was">$${p.price * p.bogoQty}</span>$${p.price}<span class="bogo-line">${p.bogoQty} vials &middot; <b>save $${p.price * (p.bogoQty - 1)}</b></span>` : p.packs ? '$' + p.packs[0].price : (window.vxSale ? vxSale.html(p.price) : '$' + p.price)}</div>
       <div class="product-cta">
         ${inStock
-          ? `<button class="btn btn-dark btn-waitlist" onclick="${p.bogoQty ? `quickAddBogo('${p.sku}', '${p.cartName || p.name}', ${p.price}, ${p.bogoQty})` : p.packs ? 'quickAddPack(this)' : `quickAdd('${p.sku}', '${p.cartName || p.name}', ${p.price})`}; event.stopPropagation()">${p.bogoQty ? 'Add ' + p.bogoQty + ' vials' : 'Add to Cart'}</button><a href="verify.html?product=${p.slug}" class="coa-link" onclick="event.stopPropagation()" style="text-decoration:none">View COA →</a>`
+          ? `<button class="btn btn-dark btn-waitlist" onclick="${p.bogoQty ? `quickAddBogo('${p.sku}', '${p.cartName || p.name}', ${p.price}, ${p.bogoQty})` : p.packs ? 'quickAddPack(this)' : `quickAdd('${p.sku}', '${p.cartName || p.name}', ${p.price})`}; event.stopPropagation()">${p.bogoQty ? 'Add ' + p.bogoQty + ' vials' : 'Add to Cart'}</button>${p.hideCoa ? '' : `<a href="verify.html?product=${p.slug}" class="coa-link" onclick="event.stopPropagation()" style="text-decoration:none">View COA →</a>`}`
           : `<button class="btn btn-dark btn-waitlist" onclick="openNotify(this, '${p.sku}', '${p.shortName}'); event.stopPropagation()">Notify Me</button><a href="products/${p.slug}.html" class="coa-link" onclick="event.stopPropagation()" style="text-decoration:none">View Details →</a>`
         }
       </div>
