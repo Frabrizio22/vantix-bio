@@ -386,6 +386,7 @@ const VX_PRODUCTS = {
             name: 'VX-H2O 10mL', 
             cartName: 'VX-H2O 10mL',
             shortName: 'VX-H2O',
+            hideCoa: true,
             slug: 'vx-bw',
             category: 'supplies',
             categoryLabel: 'LAB SUPPLY',
