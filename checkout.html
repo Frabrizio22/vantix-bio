@@ -301,10 +301,10 @@ Continue Shopping
 <h3 style="font-family:'Fraunces',serif;font-size:20px;font-weight:400;margin-bottom:8px;color:var(--navy)">Billing Information</h3>
 <p style="font-size:13px;color:#6b7280;line-height:1.5;margin:0 0 12px">Use the name and address your card statement is mailed to.</p>
 <label style="display:flex;align-items:center;gap:12px;font-size:15px;font-weight:500;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;margin-bottom:20px;padding:8px 0">
-<input type="checkbox" id="billingSameAsShipping" onchange="toggleBillingAddress()" style="width:22px;height:22px;min-width:22px;cursor:pointer;margin:0;accent-color:#3973B0;flex-shrink:0">
+<input type="checkbox" id="billingSameAsShipping" checked onchange="toggleBillingAddress()" style="width:22px;height:22px;min-width:22px;cursor:pointer;margin:0;accent-color:#3973B0;flex-shrink:0">
 <span style="flex:1">Same as shipping</span>
 </label>
-<div id="billingFields">
+<div id="billingFields" style="display:none">
 <div class="form-group">
 <label>Cardholder Name *</label>
 <input type="text" id="cardholderName">
@@ -985,7 +985,8 @@ try{window.vxLogCheckout&&window.vxLogCheckout('place_order',orderNumber);}catch
 var orderData={
 payment_method:selectedPayment==='zelle'?'zelle':'credit_card',
 order_number:orderNumber,
-customer_name:cardholderName,
+customer_name:name,
+billing_name:cardholderName,
 customer_email:email,
 phone:phone,
 address:address,
