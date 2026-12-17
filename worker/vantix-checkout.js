@@ -158,14 +158,15 @@ async function handleOrder(body, method, request, env, ctx, cors) {
   // The password stays on the server; only the signature goes to the browser.
   const cbSig = await sign(env, o.order_number);
   const origin = new URL(request.url).origin;
-  const nameParts = v.name.split(/\s+/);
+  const billName = (v.bill && v.bill.name) || v.name;
+  const nameParts = billName.split(/\s+/);
   const params = {
     req_username: env.BANKFUL_USERNAME,
     transaction_type: 'CAPTURE',
     amount: Number(o.total).toFixed(2),
     request_currency: 'USD',
-    cust_fname: nameParts[0] || v.name,
-    cust_lname: nameParts.slice(1).join(' ') || nameParts[0] || v.name,
+    cust_fname: nameParts[0] || billName,
+    cust_lname: nameParts.slice(1).join(' ') || nameParts[0] || billName,
     cust_email: v.email,
     cust_phone: v.phone.replace(/\D/g, '').slice(-10),
     bill_addr: (v.bill || v).address,
@@ -234,7 +235,8 @@ function validateOrder(b) {
   const code = s(b.discount_code, 40).toUpperCase() || null;
   // Billing address for the card gateway (optional; falls back to the shipping address)
   const bAddr = s(b.billing_address, 200), bCity = s(b.billing_city, 80), bState = s(b.billing_state, 40), bZip = s(b.billing_zip, 20);
-  const bill = (bAddr && bCity && bState && bZip) ? { address: bAddr, city: bCity, state: bState, zip: bZip } : { address, city, state, zip };
+  const bName = s(b.billing_name, 120) || name;
+  const bill = (bAddr && bCity && bState && bZip) ? { name: bName, address: bAddr, city: bCity, state: bState, zip: bZip } : { name, address, city, state, zip };
   return { orderNumber, name, email, phone, address, city, state, zip, bill, items, code, referral: s(b.referral_source, 80) || null, creator: s(b.creator_code, 20).toUpperCase() || null, scCode: /^CR-[A-Z0-9]{10}$/.test(s(b.store_credit_code, 20).toUpperCase()) ? s(b.store_credit_code, 20).toUpperCase() : null, ga: cleanGa(b.ga), touch: cleanTouch(b.first_touch), fb: cleanFb(b.fb) };
 }
 
